@@ -2,56 +2,25 @@
   padding-block: var(--flow-top) 4.5rem;
 }
 
-.pageHeader {
-  margin-block: var(--flow-heading-space);
-}
-
-.pageHeader p,
-.muted {
-  color: var(--muted);
-}
-
-.pageHeader p {
-  max-width: 65ch;
-  margin-top: .6rem;
-  font-size: 1.025rem;
-}
-
-.columns, .reviewGrid { display: grid; grid-template-columns: var(--flow-columns); gap: var(--flow-gap); align-items: start; }
-.intake, .intakeAside { min-width: 0; border-top: 2px solid var(--ink); padding-top: 1.12rem; }
-.intakeAside { color: var(--muted); }
-.intakeAside h2 { color: var(--ink); font-size: 1.06rem; }
-.intakeAside p { margin-top: .8rem; }
-
-.methods {
-  display: flex;
-  flex-wrap: wrap;
-  border-bottom: 1px solid var(--line);
-}
-
-.methods button {
-  min-height: 44px;
-  margin-bottom: -1px;
-  padding: .6rem .95rem;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  color: var(--muted);
-  background: transparent;
-  font-size: .9375rem;
-}
-
-.methods button:hover:not(:disabled, [aria-pressed="true"]) {
-  color: var(--ink);
-  background: var(--wash);
-}
-
-.methods button[aria-pressed="true"] {
-  border-bottom-color: var(--action-blue);
-  background: var(--guidance);
-  color: var(--action-blue);
-  font-weight: 650;
-}
-
+.start { margin-top: clamp(2.5rem, 5.5vh, 4rem); }
+.start .pageHeader h1 { text-wrap: pretty; font-size: clamp(2.6rem, 4.4vw, 4rem); line-height: 1.045; }
+.start .pageHeader > p:not(:global(.flow-note)) { margin-top: 1.35rem; max-width: 40ch; font-size: 1.1rem; }
+.pageHeader p, .muted { color: var(--muted); }
+.pageHeader p { margin-top: 1rem; }
+.pageHeader :global(.flow-note) { margin-top: 1.9rem; }
+.start :global(.flow-panel) > button { width: 100%; }
+.url { display: flex; align-items: center; position: relative; }
+.url svg { position: absolute; left: 1rem; color: var(--muted); }
+.url input[type="url"] { padding-left: 2.75rem; min-height: 52px; }
+.alternative { display: grid; gap: .85rem; margin-top: .85rem; }
+.alternative > span { display: flex; align-items: center; gap: .9rem; font-size: .825rem; color: var(--muted); }
+.alternative > span::before, .alternative > span::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+.alternative > button { gap: .65rem; }
+.intakeActions .primary, .alternative > button { width: 100%; min-height: 52px; font-size: .96rem; }
+.reviewGrid { display: grid; grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.sourceColumn { min-width: 0; }
+.sourceColumn .pageHeader { margin-bottom: 1.5rem; }
+.sourceColumn h1 { font-size: clamp(2.25rem, 3.5vw, 3rem); }
 .intakeForm {
   padding-top: 1.3rem;
 }
@@ -101,11 +70,7 @@
   background: var(--wash);
 }
 
-.aiOption {
-  margin-top: 1rem;
-  padding-top: .5rem;
-  border-top: 1px solid var(--line);
-}
+.aiOption { border-top: 1px solid var(--line); padding-top: .3rem; }
 
 .aiOption label {
   display: flex;
@@ -190,8 +155,6 @@
 }
 
 .reviewForm {
-  grid-column: 1;
-  grid-row: 1;
   display: grid;
   align-content: start;
   gap: 1.3rem;
@@ -205,9 +168,10 @@
   min-width: 0;
   padding: 1.12rem 0 0;
   border: 0;
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 
+.reviewSection:first-child { border-top: 0; padding-top: 0; }
 .reviewSection h2 {
   margin-bottom: 1rem;
 }
@@ -291,14 +255,11 @@
   padding-bottom: 1rem;
 }
 
-.reviewActions { justify-content: flex-start; }
+.reviewActions { justify-content: flex-end; }
 
 .original {
-  grid-column: 2;
-  grid-row: 1;
-  position: sticky;
-  top: 1rem;
-  padding-block: .4rem .65rem;
+  background: var(--wash); padding: .45rem 1rem; border-radius: 10px;
+  border: 1px solid var(--line); font-size: .9rem;
 }
 
 .original summary {
@@ -357,24 +318,20 @@
   white-space: pre-wrap;
 }
 
+@media (max-width: 1050px) {
+  .reviewSection div.dateFields { grid-template-columns: minmax(0, 1fr); }
+  .reviewSection dl.dateFields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
-  .original {
-    position: static;
-    border-block: 1px solid var(--line);
-    padding: .5rem 0;
-  }
-
-  .reviewForm,
-  .original {
-    grid-column: auto;
-    grid-row: auto;
-  }
-
+  .start { margin-top: 0; }
+  .start .pageHeader h1 { text-wrap: pretty; font-size: clamp(2rem, 9.6vw, 2.75rem); }
+  .start .pageHeader > p:not(:global(.flow-note)) { font-size: 1rem; margin-top: .8rem; }
+  .pageHeader :global(.flow-note) { margin-top: 1.1rem; }
+  .reviewGrid { grid-template-columns: minmax(0, 1fr); }
   .originalText {
     max-block-size: 18rem;
   }
-  .reviewSection div.dateFields, .roleFields { grid-template-columns: minmax(0, 1fr); }
-  .reviewSection dl.dateFields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .roleFields { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 430px) {
   .pageHeader p { font-size: 1rem; }

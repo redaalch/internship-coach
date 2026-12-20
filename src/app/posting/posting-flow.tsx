@@ -13,6 +13,8 @@ import {
   preparationPostingKey, preparationExperienceKey,
   type PostingMethod as Method, type PostingDraft as Draft, type PostingSession as Session,
 } from "../../lib/guest-session";
+import FlowNavigation from "../../components/flow-navigation";
+import { Icon } from "../../components/icon";
 import styles from "./posting.module.css";
 
 type Step = "intake" | "review" | "confirmed";
@@ -265,110 +267,115 @@ export default function PostingFlow() {
 
   return (
     <section className={styles.workflow} aria-labelledby="posting-heading">
-      {fromPreparation
-        ? <Link className="back-link" href="/prepare?step=result"><span className="arrow" aria-hidden="true" />Back to CV draft</Link>
-        : step === "intake"
-        ? <Link className="back-link" href="/"><span className="arrow" aria-hidden="true" />Back to choices</Link>
-        : <button type="button" className="back-link" onClick={() => go(step === "review" ? "intake" : "review")}>
-          <span className="arrow" aria-hidden="true" />{step === "review" ? "Change source" : "Back to review"}
-        </button>}
-      <header className={styles.pageHeader}>
-        <h1 ref={heading} id="posting-heading" tabIndex={-1}>{headings[step]}</h1>
-        <p>
-          {step === "intake" && "Start with the employer’s wording. You’ll check the dates and requirements before sharing your experience."}
-          {step === "review" && reviewIntro}
-          {step === "confirmed" && "You can return to these details while you add your experience."}
-        </p>
-      </header>
-
-      {step === "intake" && (
-        <div className={styles.columns}>
-        <div className={styles.intake}>
-          <div className={styles.methods} role="group" aria-label="Posting source">
-            <button type="button" aria-pressed={session.method === "link"} onClick={() => chooseMethod("link")}>Public link</button>
-            <button type="button" aria-pressed={session.method === "paste"} onClick={() => chooseMethod("paste")}>Paste text</button>
-          </div>
-          <form className={styles.intakeForm} onSubmit={session.method === "link" ? importLink : paste} noValidate>
-            {session.method === "link" ? (
-              <label className={styles.field}>
-                <span id="posting-link-label">Posting link</span>
-                <input ref={urlField} type="url" name="url" inputMode="url" autoComplete="url"
-                  placeholder="https://" maxLength={MAX_POSTING_URL_LENGTH} value={session.url}
-                  required readOnly={Boolean(pending)} aria-invalid={error?.invalid} aria-labelledby="posting-link-label"
-                  aria-describedby={error ? "source-error link-hint" : "link-hint"}
-                  onChange={event => {
-                    save({ ...sessionRef.current, url: event.target.value });
-                    setError(undefined);
-                  }} />
-                <small id="link-hint">Use a page anyone can open without signing in.</small>
-              </label>
-            ) : (
-              <label className={styles.field}>
-                <span id="posting-text-label">Posting text</span>
-                <textarea ref={textField} name="posting" rows={7} dir="auto" maxLength={MAX_POSTING_LENGTH}
-                  value={session.text} required readOnly={Boolean(pending)} aria-invalid={error?.invalid} aria-labelledby="posting-text-label"
-                  aria-describedby={error ? "source-error paste-hint" : "paste-hint"}
-                  onChange={event => {
-                    save({ ...sessionRef.current, text: event.target.value });
-                    setError(undefined);
-                  }} />
-                <small id="paste-hint">{session.text === SAMPLE_POSTING ? "This is a fictional posting." : "Include the dates and requirements if the employer lists them."}</small>
-              </label>
-            )}
-            <div className={styles.aiOption}>
-              <label><input type="checkbox" checked={session.useAI ?? true} disabled={Boolean(pending)}
-                aria-describedby="posting-ai-hint" onChange={event => {
-                  save({ ...sessionRef.current, useAI: event.target.checked });
-                }} /> Use Gemini suggestions</label>
-              <p id="posting-ai-hint">Sends the posting text to Google to suggest dates, requirements and role details.</p>
-            </div>
-            {error && (
-              <div className={styles.error}>
-                <p id="source-error" role="alert" ref={errorMessage} tabIndex={-1}>{error.message}</p>
-                {session.method === "link" && <button className={styles.textButton} type="button" onClick={() => {
-                  chooseMethod("paste");
-                  requestAnimationFrame(() => textField.current?.focus());
-                }}>Paste posting text</button>}
-              </div>
-            )}
-            <p className={styles.importStatus} role="status">
-              {pending?.kind === "import" && "Importing the posting. This may take up to 30 seconds."}
-              {pending?.kind === "suggest" && "Gemini is finding details in the posting."}
+      <FlowNavigation step={fromPreparation ? undefined : 1}>
+        {fromPreparation
+          ? <Link className="back-link" href="/prepare?step=result"><span className="arrow" aria-hidden="true" />Back to CV draft</Link>
+          : step === "intake"
+          ? <Link className="back-link" href="/"><span className="arrow" aria-hidden="true" />Back to choices</Link>
+          : <button type="button" className="back-link" onClick={() => go(step === "review" ? "intake" : "review")}>
+            <span className="arrow" aria-hidden="true" />{step === "review" ? "Change source" : "Back to review"}
+          </button>}
+      </FlowNavigation>
+      <div className={step === "intake" ? "entry-split " + styles.start : styles.reviewGrid}>
+        <div className={step !== "intake" ? styles.sourceColumn : undefined}>
+          <header className={styles.pageHeader}>
+            <span className="flow-label">Internship posting</span>
+            <h1 ref={heading} id="posting-heading" tabIndex={-1}>{headings[step]}</h1>
+            <p>
+              {step === "intake" && "Provide the internship you want to compare with your experience."}
+              {step === "review" && reviewIntro}
+              {step === "confirmed" && "You can return to these details while you add your experience."}
             </p>
-            <div className={styles.intakeActions}>
-              <button className={styles.primary} type="submit" disabled={Boolean(pending) || !ready}>
-                {pending?.kind === "suggest" ? "Preparing review…" : session.method === "link"
-                  ? (pending ? "Importing…" : "Import posting") : "Review posting"}
-              </button>
-              {pending?.kind === "import" && <button className={styles.textButton} type="button" onClick={() => {
-                stopRequest();
-                urlField.current?.focus();
-              }}>Cancel import</button>}
-              {pending?.kind === "suggest" && <button className={styles.textButton} type="button" onClick={() => {
-                stopRequest();
-                openReview(pending.source);
-              }}>Review without AI</button>}
-              {!pending && <button className={styles.textButton} type="button" onClick={showExample}>Try an example</button>}
-            </div>
-          </form>
-          {draft && (
-            <button type="button" className={styles.resume} onClick={() => {
-              stopRequest();
-              go(draft.confirmed ? "confirmed" : "review");
-            }}>{draft.confirmed ? "Open confirmed posting" : "Resume previous review"}</button>
-          )}
+            {step === "intake" && <p className="flow-note"><Icon name="info" />No account needed to start.</p>}
+          </header>
+          {step !== "intake" && draft && <OriginalPosting source={draft.source} />}
         </div>
-        <aside className={styles.intakeAside}>
-          <h2>What you’ll check</h2>
-          <p>When applications close, when the placement runs, and which skills the employer asks for.</p>
-        </aside>
-        </div>
-      )}
 
-      {step === "review" && draft && review && (
-        <div className={styles.reviewGrid}>
-          <OriginalPosting source={draft.source} />
-          <form className={styles.reviewForm} onSubmit={confirm}>
+        {step === "intake" && (
+          <div className="flow-panel">
+            <h2>{session.method === "link" ? "Import from a link" : "Paste the posting"}</h2>
+            <p>{session.method === "link" ? "Paste the link to the original internship posting." : "Copy the employer’s wording from the posting."}</p>
+            <form className={styles.intakeForm} onSubmit={session.method === "link" ? importLink : paste} noValidate>
+              {session.method === "link" ? (
+                <label className={styles.field}>
+                  <span id="posting-link-label">Posting link</span>
+                  <span className={styles.url}><Icon name="link" />
+                    <input ref={urlField} type="url" name="url" inputMode="url" autoComplete="url"
+                      placeholder="https://company.com/careers/internship" maxLength={MAX_POSTING_URL_LENGTH} value={session.url}
+                      required readOnly={Boolean(pending)} aria-invalid={error?.invalid} aria-labelledby="posting-link-label"
+                      aria-describedby={error ? "source-error link-hint" : "link-hint"}
+                      onChange={event => {
+                        save({ ...sessionRef.current, url: event.target.value });
+                        setError(undefined);
+                      }} />
+                  </span>
+                  <small id="link-hint">Use a page anyone can open without signing in.</small>
+                </label>
+              ) : (
+                <label className={styles.field}>
+                  <span id="posting-text-label">Posting text</span>
+                  <textarea ref={textField} name="posting" rows={7} dir="auto" maxLength={MAX_POSTING_LENGTH}
+                    value={session.text} required readOnly={Boolean(pending)} aria-invalid={error?.invalid} aria-labelledby="posting-text-label"
+                    aria-describedby={error ? "source-error paste-hint" : "paste-hint"}
+                    onChange={event => {
+                      save({ ...sessionRef.current, text: event.target.value });
+                      setError(undefined);
+                    }} />
+                  <small id="paste-hint">{session.text === SAMPLE_POSTING ? "This is a fictional posting." : "Include the dates and requirements if the employer lists them."}</small>
+                </label>
+              )}
+              {!pending && <button className={styles.textButton} type="button" onClick={showExample}>Try an example</button>}
+              <div className={styles.aiOption}>
+                <label><input type="checkbox" checked={session.useAI ?? true} disabled={Boolean(pending)}
+                  aria-describedby="posting-ai-hint" onChange={event => {
+                    save({ ...sessionRef.current, useAI: event.target.checked });
+                  }} /> Use Gemini suggestions</label>
+                <p id="posting-ai-hint">Sends the posting text to Google to suggest dates, requirements and role details.</p>
+              </div>
+              {error && (
+                <div className={styles.error}>
+                  <p id="source-error" role="alert" ref={errorMessage} tabIndex={-1}>{error.message}</p>
+                </div>
+              )}
+              <p className={styles.importStatus} role="status">
+                {pending?.kind === "import" && "Importing the posting. This may take up to 30 seconds."}
+                {pending?.kind === "suggest" && "Gemini is finding details in the posting."}
+              </p>
+              <div className={styles.intakeActions}>
+                <button className={styles.primary} type="submit" disabled={Boolean(pending) || !ready}>
+                  {pending?.kind === "suggest" ? "Preparing review…" : session.method === "link"
+                    ? (pending ? "Importing…" : "Import posting") : "Review posting"}
+                </button>
+                {pending?.kind === "import" && <button className={styles.textButton} type="button" onClick={() => {
+                  stopRequest();
+                  urlField.current?.focus();
+                }}>Cancel import</button>}
+                {pending?.kind === "suggest" && <button className={styles.textButton} type="button" onClick={() => {
+                  stopRequest();
+                  openReview(pending.source);
+                }}>Review without AI</button>}
+              </div>
+            </form>
+            {!pending && <div className={styles.alternative}>
+              <span>or</span>
+              <button type="button" className="button-secondary" onClick={() => {
+                const next = session.method === "link" ? "paste" : "link";
+                chooseMethod(next);
+                requestAnimationFrame(() => (next === "link" ? urlField : textField).current?.focus());
+              }}>{session.method === "link" ? "Paste text" : "Public link"}<Icon name="arrow" /></button>
+            </div>}
+            {draft && (
+              <button type="button" className={styles.resume} onClick={() => {
+                stopRequest();
+                go(draft.confirmed ? "confirmed" : "review");
+              }}>{draft.confirmed ? "Open confirmed posting" : "Resume previous review"}</button>
+            )}
+            <p className="flow-footnote">Next, review the dates and requirements before adding your experience.</p>
+          </div>
+        )}
+
+        {step === "review" && draft && review && (
+          <form className={"flow-panel " + styles.reviewForm} onSubmit={confirm}>
             <section className={styles.reviewSection} aria-labelledby="dates-title">
               <h2 id="dates-title">Dates</h2>
               <div className={styles.dateFields}>
@@ -412,13 +419,10 @@ export default function PostingFlow() {
               <button className={styles.primary} type="submit">Confirm posting</button>
             </div>
           </form>
-        </div>
-      )}
+        )}
 
-      {step === "confirmed" && draft && review && (
-        <div className={styles.reviewGrid}>
-          <OriginalPosting source={draft.source} />
-          <div className={styles.reviewForm}>
+        {step === "confirmed" && draft && review && (
+          <div className={"flow-panel " + styles.reviewForm}>
             <section className={styles.reviewSection} aria-labelledby="confirmed-dates">
               <h2 id="confirmed-dates">Dates</h2>
               <dl className={styles.dateFields}>
@@ -461,8 +465,8 @@ export default function PostingFlow() {
               <button className={styles.textButton} type="button" onClick={() => go("review")}>Edit posting</button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </section>
   );
 }

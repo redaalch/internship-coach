@@ -12,6 +12,8 @@ import {
 } from "../../lib/guest-session.ts";
 import { MAX_POSTING_LENGTH, MAX_POSTING_URL_LENGTH, reviewPosting, samePostingSource, type PostingSource } from "../../lib/postings/posting.ts";
 import { prepareExperience } from "../../lib/cv/prepare-cv.ts";
+import { Icon } from "../../components/icon";
+import FlowNavigation from "../../components/flow-navigation";
 import PreparedResult from "./prepared-result";
 import layout from "../../styles/results.module.css";
 import styles from "./prepare.module.css";
@@ -19,6 +21,22 @@ import styles from "./prepare.module.css";
 const resultUrl = "/prepare?step=result";
 const emptyInputs: PreparationInputs = {
   postingMethod: "paste", experienceMethod: "manual", url: "", postingText: "", activity: "", cvText: "",
+};
+const example: PreparationInputs = {
+  ...emptyInputs,
+  postingText: `# API Quality Intern
+
+Employer: Atlas Studio
+
+## Required qualifications
+
+- Test API endpoints and document failures.
+- Deploy a service to AWS.
+
+## Preferred qualifications
+
+- Docker experience.`,
+  activity: "My teammate built the API. I tested six endpoints and documented the failures. I plan to deploy it to AWS.",
 };
 const methods = [
   ["manual", "Describe an activity"], ["paste", "Paste CV text"], ["pdf", "Upload a PDF"],
@@ -204,29 +222,42 @@ export default function PrepareFlow() {
   if (showResult && result) return <PreparedResult posting={result.posting} experience={result.experience} notice={notice}
     heading={heading} onChangeInputs={() => go(false)} onExperience={experience => setResult({ ...result, experience })} />;
 
+  const isExample = inputs.postingText === example.postingText && inputs.activity === example.activity;
+  const canTryExample = !existing && !file && !inputs.url && !inputs.cvText && inputs.postingMethod === "paste"
+    && inputs.experienceMethod === "manual" && (isExample || (!inputs.postingText && !inputs.activity));
+
   return <div className={layout.workspace + " " + styles.intake}>
-    <Link className="back-link" href="/"><span className="arrow" aria-hidden="true" />Back to choices</Link>
-    <header className={layout.header}>
-      <h1 tabIndex={-1} ref={heading}>Prepare my CV for this internship</h1>
-      <p>Bring the internship posting and your experience. See what the employer asks for beside a draft you can edit and print.</p>
-    </header>
-    <form onSubmit={submit} noValidate>
-      <div className={layout.layout + " " + styles.inputs}>
+    <FlowNavigation>
+      <Link className="back-link" href="/"><Icon name="back" />Back to choices</Link>
+    </FlowNavigation>
+    <div className="entry-split">
+      <header>
+        <span className="flow-label">CV preparation</span>
+        <h1 tabIndex={-1} ref={heading}>Prepare my CV for this internship</h1>
+        <p>See which requirements your experience supports and what’s missing. Edit your draft, then print it or save it as a PDF.</p>
+        <p className="flow-note"><Icon name="info" />No account needed to start.</p>
+        {canTryExample && <button className={"text-action " + styles.example} type="button" disabled={!ready || busy}
+          onClick={() => {
+            update(isExample ? emptyInputs : example, "posting");
+            setErrors({});
+          }}>{isExample ? "Clear fictional example" : "Use a fictional example"}<Icon name={isExample ? "remove" : "arrow"} /></button>}
+      </header>
+      <form className="flow-panel" onSubmit={submit} noValidate>
         <section className={styles.inputPanel} aria-labelledby="prepare-posting">
           <h2 id="prepare-posting">Internship posting</h2>
-          <div className={styles.methods} role="group" aria-label="Posting source">
-            <button type="button" aria-pressed={inputs.postingMethod === "link"} disabled={busy} onClick={() => update({ postingMethod: "link" }, "posting")}>Public link</button>
-            <button type="button" aria-pressed={inputs.postingMethod === "paste"} disabled={busy} onClick={() => update({ postingMethod: "paste" }, "posting")}>Paste text</button>
+          <div className="method-picker" role="group" aria-label="Posting source">
+            <button type="button" aria-pressed={inputs.postingMethod === "link"} disabled={busy} onClick={() => update({ postingMethod: "link" }, "posting")}><Icon name="link" />Public link</button>
+            <button type="button" aria-pressed={inputs.postingMethod === "paste"} disabled={busy} onClick={() => update({ postingMethod: "paste" }, "posting")}><Icon name="file" />Paste text</button>
           </div>
           {inputs.postingMethod === "link" ?
             <label className={styles.field}>Posting link
-              <input type="url" inputMode="url" placeholder="https://" value={inputs.url} maxLength={MAX_POSTING_URL_LENGTH}
+              <input type="url" inputMode="url" placeholder="https://company.com/careers/internship" value={inputs.url} maxLength={MAX_POSTING_URL_LENGTH}
                 aria-invalid={Boolean(errors.posting)} aria-describedby={errors.posting ? "prepare-posting-error" : undefined}
                 disabled={busy} onChange={event => update({ url: event.target.value }, "posting")} />
             </label> :
             <div className={styles.field}>
               <label htmlFor="prepare-posting-text">Posting text</label>
-              <textarea id="prepare-posting-text" rows={7} value={inputs.postingText} maxLength={MAX_POSTING_LENGTH} dir="auto" disabled={busy}
+              <textarea id="prepare-posting-text" rows={4} placeholder="Paste the job description, requirements and dates." value={inputs.postingText} maxLength={MAX_POSTING_LENGTH} dir="auto" disabled={busy}
                 aria-invalid={Boolean(errors.posting)} aria-describedby={errors.posting ? "prepare-posting-error" : undefined}
                 onChange={event => update({ postingText: event.target.value }, "posting")} />
             </div>}
@@ -234,7 +265,7 @@ export default function PrepareFlow() {
         </section>
         <section className={styles.inputPanel} aria-labelledby="prepare-experience">
           <h2 id="prepare-experience">Your experience</h2>
-          <div className={styles.methods + " " + styles.experienceMethods} role="group" aria-label="Experience source">
+          <div className={"method-picker " + styles.experienceMethods} role="group" aria-label="Experience source">
             {existing && <button type="button" aria-pressed={inputs.experienceMethod === "confirmed"} disabled={busy}
               onClick={() => update({ experienceMethod: "confirmed" }, "experience")}>Use confirmed experience</button>}
             {methods.map(([method, label]) => <button key={method} type="button" aria-pressed={inputs.experienceMethod === method}
@@ -258,30 +289,31 @@ export default function PrepareFlow() {
             </div> :
             <div className={styles.field}>
               <label htmlFor="prepare-experience-text">{inputs.experienceMethod === "manual" ? "What did you do?" : "CV text"}</label>
-              {inputs.experienceMethod === "manual" && <span className={layout.note} id="prepare-activity-hint">Describe a project, class, club activity, or job. Say which part you did yourself.</span>}
-              <textarea id="prepare-experience-text" rows={5} value={inputs.experienceMethod === "manual" ? inputs.activity : inputs.cvText} maxLength={MAX_EXPERIENCE_LENGTH}
+              <textarea id="prepare-experience-text" rows={4}
+                placeholder={inputs.experienceMethod === "manual" ? "Describe your part in a project, class, club activity or job." : "Paste the sections of your CV you want to use."}
+                value={inputs.experienceMethod === "manual" ? inputs.activity : inputs.cvText} maxLength={MAX_EXPERIENCE_LENGTH}
                 dir="auto" disabled={busy} aria-invalid={Boolean(errors.experience)}
-                aria-describedby={[inputs.experienceMethod === "manual" && "prepare-activity-hint", errors.experience && "prepare-experience-error"].filter(Boolean).join(" ") || undefined}
+                aria-describedby={errors.experience ? "prepare-experience-error" : undefined}
                 onChange={event => update(inputs.experienceMethod === "manual" ? { activity: event.target.value } : { cvText: event.target.value }, "experience")} />
             </div>}
           {errors.experience && <p id="prepare-experience-error" className={styles.error}>{errors.experience}</p>}
         </section>
-      </div>
-      <div className={styles.submit}>
-        {(errors.posting || errors.experience) && <div role="alert" ref={notices} tabIndex={-1} className={styles.errorSummary}>
-          Check {errors.posting && errors.experience ? "both inputs" : errors.posting ? "the posting" : "your experience"} and try again.
-        </div>}
-        {busy && <p role="status">Reading the posting and your experience…</p>}
-        <div className={layout.actions}>
-          <button type="submit" className={styles.primary} disabled={!ready || busy}>{busy ? "Preparing draft…" : "Prepare CV draft"}</button>
-          {busy && <button type="button" className={layout.text} onClick={() => {
-            pending.current?.abort();
-            pending.current = null;
-            setBusy(false);
-          }}>Cancel preparation</button>}
-          {!busy && result && <button type="button" className={layout.text} onClick={() => go(true)}>Open previous draft</button>}
+        <div className={styles.submit}>
+          {(errors.posting || errors.experience) && <div role="alert" ref={notices} tabIndex={-1} className={styles.errorSummary}>
+            Check {errors.posting && errors.experience ? "both inputs" : errors.posting ? "the posting" : "your experience"} and try again.
+          </div>}
+          {busy && <p role="status">Reading the posting and your experience…</p>}
+          <div className={layout.actions}>
+            <button type="submit" className={styles.primary} disabled={!ready || busy}>{busy ? "Preparing draft…" : "Prepare CV draft"}{!busy && <Icon name="arrow" />}</button>
+            {busy && <button type="button" className={layout.text} onClick={() => {
+              pending.current?.abort();
+              pending.current = null;
+              setBusy(false);
+            }}>Cancel preparation</button>}
+            {!busy && result && <button type="button" className={layout.text} onClick={() => go(true)}>Open previous draft</button>}
+          </div>
         </div>
-      </div>
-    </form>
+      </form>
+    </div>
   </div>;
 }

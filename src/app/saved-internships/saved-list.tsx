@@ -34,7 +34,8 @@ export default function SavedList() {
   }
 
   return <SavedShell title="Saved internships" intro={state.kind === "ready" && state.value.internships.length
-    ? "Reopen a decision or select two internships to compare." : undefined}>
+    ? "Reopen a decision or select two internships to compare."
+    : state.kind === "sign-in" ? "Keep your comparisons, decisions and questions for employers together across visits." : undefined}>
     {state.kind === "loading" && <p role="status">Opening saved internships…</p>}
     {state.kind === "error" && <SavedError message={state.message} retry={reload} />}
     {state.kind === "sign-in" && <section className={styles.authPanel} aria-labelledby="saved-sign-in">

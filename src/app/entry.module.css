@@ -1,66 +1,65 @@
 .entry {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-  gap: clamp(3rem, 7vw, 7rem);
-  align-items: start;
-  padding-block: clamp(4.5rem, 14vh, 8.5rem) 3rem;
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr);
+  gap: clamp(44px, 6vw, 92px);
+  align-items: center;
+  padding-block: clamp(85px, 15vh, 138px) 4rem;
 }
-
-.entry h1 {
-  font-size: clamp(2.4rem, 4vw, 3.6rem);
-  line-height: 1.04;
-  font-weight: 620;
-  letter-spacing: -.04em;
-}
-
-.intro { margin-top: 1.25rem; color: var(--muted); font-size: 1.05rem; }
-.choices { border-block-start: 2px solid var(--ink); }
-
+.entry > div { padding-bottom: 1.1rem; }
+.entry h1 { font-size: clamp(2.75rem, 4.65vw, 4.375rem); line-height: 1.055; }
+.intro { margin-top: 22px; color: var(--muted); font-size: 1.125rem; }
+.choices { display: grid; gap: 14px; }
 .choice {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(1rem, 2vw, 1.75rem);
   align-items: center;
-  min-height: 9rem;
-  padding: 1.65rem .25rem;
-  border-block-end: 1px solid var(--line);
+  gap: 20px;
+  min-height: 154px;
+  padding: 26px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: white;
+  box-shadow: 0 2px 5px rgb(19 31 63 / 4%);
   text-decoration: none;
 }
 .choice, .choice:hover { color: var(--ink); }
-
-.title {
-  display: block;
-  font-size: clamp(1.25rem, 2vw, 1.65rem);
-  line-height: 1.18;
-  font-weight: 650;
-  letter-spacing: -.025em;
+.title { display: block; font-size: 1.52rem; line-height: 1.22; font-weight: 680; letter-spacing: -.028em; }
+.summary { display: block; max-width: 420px; margin-top: 9px; color: var(--muted); line-height: 1.5; }
+.goto { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #b0bbd2; border-radius: 50%; color: var(--action-blue); }
+.goto svg { width: 22px; height: 22px; }
+.choice:first-child { background: var(--guidance); border-color: #c7d5fa; }
+.choice:first-child .goto { color: white; background: var(--action-blue); border-color: var(--action-blue); }
+.choice:hover { background: #eaf0ff; border-color: var(--action-blue); }
+.prepare, .demo {
+  display: inline-flex; gap: .6rem; align-items: center; min-height: 44px;
+  justify-self: start; font-size: .96rem; font-weight: 630; text-decoration: none;
 }
-
-.summary { display: block; max-width: 36ch; margin-top: .5rem; color: var(--muted); }
-.goto {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--control-line);
-  border-radius: 50%;
+.demo { font-size: .9rem; margin-top: .5rem; }
+.prepare:hover, .demo:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .choice { transition: transform 125ms ease-out, background-color 170ms, border-color 170ms; }
+  .choice:active { transform: scale(.97); }
 }
-.choice:first-child .goto { color: var(--white); background: var(--action-blue); border-color: var(--action-blue); }
-.choice:first-child:hover .goto { background: var(--action-hover); border-color: var(--action-hover); }
-.choice:is(:hover, :focus-visible) .title { text-decoration: underline; text-underline-offset: .14em; }
-.choice:focus-visible { outline-offset: 2px; }
-
-@media (max-width: 760px) {
-  .entry { grid-template-columns: minmax(0, 1fr); gap: 2.35rem; padding-block: 2.8rem; }
-  .intro { margin-top: .9rem; }
-  .choice { min-height: 7.75rem; padding-block: 1.3rem; }
+@media (max-width: 1000px) {
+  .entry { gap: 2rem; }
+  .choice { padding: 20px; }
+  .title { font-size: 1.3rem; }
 }
-@media (max-width: 352px) {
-  .entry { gap: 1.65rem; padding-block: 2rem; }
-  .choice { gap: .7rem; }
-  .goto { width: 2.25rem; height: 2.25rem; }
+@media (max-width: 800px) {
+  .entry { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: 3rem; }
+  .entry > div { padding-bottom: 0; }
+  .entry h1 { font-size: clamp(2.125rem, 10.65vw, 3.1rem); }
+  .intro { font-size: 1rem; margin-top: 16px; }
+  .choice { min-height: 138px; padding: 20px 16px; gap: 14px; }
+  .summary { font-size: .94rem; }
+  .goto { width: 44px; height: 44px; }
+  .prepare { justify-self: center; }
 }
-
+@media (max-width: 365px) {
+  .choice { padding-inline: 14px; }
+  .title { font-size: 1.15rem; }
+  .summary { font-size: .875rem; }
+}
 @media (forced-colors: active) {
   .choice .goto, .choice:first-child .goto { border-color: LinkText; color: LinkText; }
 }

@@ -1,44 +1,26 @@
-.intake, .results { --prepare-line: #dedede; }
-.inputs.inputs { grid-template-columns: minmax(0, 1fr); gap: 1rem 1.5rem; }
-.inputPanel {
-  container-type: inline-size;
-  min-width: 0;
-  padding: clamp(.85rem, 2vw, 1.25rem);
-  border: 1px solid var(--prepare-line);
-  border-radius: 10px;
-  background: white;
+.intake, .results { --prepare-line: var(--line); }
+.intake > :global(.entry-split) {
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
 }
-.inputPanel h2 { margin-bottom: .85rem; }
-.methods {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-  margin-bottom: 1rem;
+.intake > :global(.entry-split) h1 { font-size: clamp(2.15rem, 4.1vw, 3.55rem); text-wrap: balance; }
+.example { gap: .6rem; margin-top: .45rem; }
+.inputPanel { container-type: inline-size; min-width: 0; }
+.inputPanel + .inputPanel { border-top: 1px solid var(--line); padding-top: 1.35rem; margin-top: 1.45rem; }
+.inputPanel h2 { margin-bottom: .85rem; font-size: 1.35rem; letter-spacing: -.03em; }
+.inputPanel > :global(.method-picker) { margin-bottom: .9rem; }
+.experienceMethods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.experienceMethods:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.experienceMethods button { font-size: .825rem; padding-inline: .35rem; text-wrap: balance; }
+@container (max-width: 26rem) {
+  .experienceMethods button { font-size: .8rem; padding-inline: .2rem; }
 }
-.methods button {
-  min-width: 0;
-  min-height: 44px;
-  padding: .45rem .65rem;
-  background: white;
-  border: 1px solid var(--control-line);
-  border-radius: var(--radius);
-  font-size: .875rem;
-  line-height: 1.35;
-  text-wrap: balance;
+@media (max-width: 1000px) {
+  .intake > :global(.entry-split) { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); }
 }
-.methods button:hover:not(:disabled, [aria-pressed="true"]) { background: var(--wash); }
-.methods button[aria-pressed="true"] {
-  border-color: var(--action-blue);
-  background: var(--guidance);
-  color: var(--action-blue);
-  font-weight: 650;
-}
-.methods button:focus-visible { outline-offset: 2px; }
-.experienceMethods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.experienceMethods > :nth-child(3):last-child { grid-column: 1 / -1; }
-@container (min-width: 27rem) {
-  .experienceMethods:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .experienceMethods > :nth-child(3):last-child { grid-column: auto; }
+@media (max-width: 760px) {
+  .intake > :global(.entry-split) { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
+  .intake > :global(.entry-split) h1 { font-size: clamp(2.05rem, 9.5vw, 2.65rem); }
+  .inputPanel h2 { font-size: 1.2rem; }
 }
 .field { display: grid; gap: .35rem; min-width: 0; font-size: .92rem; font-weight: 600; }
 .field span { font-weight: 400; }
@@ -53,7 +35,9 @@
   font-size: 1rem;
   font-weight: 400;
 }
-.field textarea { resize: vertical; }
+.field textarea { resize: vertical; line-height: 1.48; }
+.inputPanel .field { font-size: .855rem; }
+.inputPanel textarea { min-height: 7rem; }
 .filePicker {
   display: flex;
   flex-wrap: wrap;
@@ -67,7 +51,9 @@
 .error, .errorSummary { color: #991b1b; }
 .error { margin-top: .5rem; }
 .errorSummary { padding: .7rem .9rem; background: #fef2f2; border-radius: var(--radius); }
-.submit { margin-top: 1.5rem; display: grid; gap: .65rem; align-items: start; }
+.submit { margin-top: 1.45rem; display: grid; gap: .65rem; align-items: start; }
+.submit .primary { width: 100%; gap: .65rem; font-size: .975rem; }
+.submit .primary svg { flex: none; }
 .resultHeader {
   display: flex;
   flex-wrap: wrap;
@@ -94,8 +80,10 @@
 .review {
   grid-area: review;
   min-width: 0;
-  border-top: 2px solid var(--ink);
-  padding-top: 1.1rem;
+  border: 1px solid var(--line);
+  padding: clamp(1rem, 1.8vw, 1.5rem);
+  border-radius: 12px;
+  background: white;
 }
 .reviewHeading p { margin-top: .3rem; color: var(--muted); font-size: .9rem; }
 .review > p { margin-bottom: .65rem; }
@@ -139,17 +127,10 @@
   }
 }
 @media screen and (min-width: 791px) {
-  .inputs.inputs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-  }
   .results.results {
     grid-template-areas: "review draft";
     grid-template-columns: minmax(15rem, .8fr) minmax(0, 1.4fr);
   }
-}
-@media screen and (max-width: 430px) {
-  .submit .primary { width: 100%; }
 }
 @media screen and (max-width: 790px) {
   .resultHeader { align-items: start; margin-bottom: .75rem; }

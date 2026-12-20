@@ -80,7 +80,10 @@ try {
       await button(page, create ? "Create account" : "Sign in").click();
     }
     async function post(page, role, company, deadline) {
-      await button(page, "Paste text").click();
+      // Returning through Change source keeps the previously selected input method.
+      const paste = button(page, "Paste text");
+      await paste.or(page.getByLabel("Posting text", { exact: true })).waitFor();
+      if (await paste.isVisible()) await paste.click();
       await page.getByLabel("Use Gemini suggestions").uncheck();
       await page.getByLabel("Posting text").fill(fictionalPosting(role, company, deadline));
       await button(page, "Review posting").click();

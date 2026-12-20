@@ -4,50 +4,44 @@
   padding-block: var(--flow-top) 4.5rem;
 }
 
-.pageHeader { margin-block: var(--flow-heading-space); }
-
-.pageHeader p {
-  max-width: 59ch;
-  margin-top: .6rem;
-  color: var(--muted);
-  font-size: 1.025rem;
+.pageHeader { min-width: 0; overflow-wrap: anywhere; }
+.pageHeader p { max-width: 59ch; margin-top: 1rem; color: var(--muted); }
+.start { margin-top: 2.5rem; }
+.previous { margin-top: 1.5rem; padding: 1.25rem; }
+.previous h2 { font-size: 1.15rem; line-height: 1.3; }
+.previous strong { display: flex; gap: .5rem; align-items: center; font-size: .9rem; margin-top: 1.2rem; }
+.previous blockquote { margin: .9rem 0; background: var(--wash); border-radius: var(--radius); padding: .85rem; font-size: .94rem; }
+.previous p { font-size: .92rem; }
+.role {
+  display: flex; gap: .8rem; margin-top: 1.5rem; padding: 1rem 0;
+  border-block: 1px solid var(--line); color: var(--muted); font-size: .9rem;
 }
-
-.columns, .source { display: grid; grid-template-columns: var(--flow-columns); gap: var(--flow-gap); align-items: start; }
-.intake, .intakeAside, .manualAside { min-width: 0; padding-top: 1.12rem; border-top: 2px solid var(--ink); }
-.intakeAside, .manualAside { color: var(--muted); }
-:is(.intakeAside, .manualAside) h2 { color: var(--ink); font-size: 1.06rem; }
-:is(.intakeAside, .manualAside) p { margin-top: .8rem; }
-.manualAside blockquote { margin: .45rem 0 0; }
-
-.methods {
-  display: flex;
-  flex-wrap: wrap;
-  border-bottom: 1px solid var(--line);
+.role svg { flex: none; color: var(--ink); margin-top: .2rem; }
+.role strong { display: block; color: var(--ink); font-size: 1.05rem; margin: .2rem 0; }
+.options { display: grid; gap: .8rem; margin-top: 1.5rem; }
+.options button {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; padding: 1.25rem;
+  border-radius: 10px; border: 1px solid var(--line); background: white;
+  text-align: start; color: var(--muted); font-size: .875rem;
 }
-
-.methods button {
-  min-height: 44px;
-  padding: .6rem .95rem;
-  border: 0;
-  border-block-end: 3px solid transparent;
-  background: transparent;
-  font-size: .94rem;
+.options button:hover { border-color: var(--action-blue); background: var(--guidance); }
+.options strong { display: block; margin-bottom: .3rem; font-size: 1.15rem; font-weight: 680; letter-spacing: -.025em; color: var(--ink); }
+.options button > span:first-child { border-radius: 9px; background: var(--wash); padding: .65rem; color: var(--ink); }
+.options button svg { display: block; width: 22px; height: 22px; }
+.options button > svg { width: 42px; height: 42px; padding: 10px; border-radius: 50%; border: 1px solid var(--line); color: var(--ink); }
+.options button:first-child > svg { color: white; background: var(--ink); border-color: var(--ink); }
+.choose > button { margin-top: .4rem; }
+.choose :global(.flow-footnote) { margin-top: .5rem; }
+.methods { margin-top: 1.1rem; }
+.intakeForm .primary { width: 100%; }
+.reviewLayout { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(1.75rem, 4vw, 3rem); }
+.reviewLayout .pageHeader h1 { font-size: clamp(2.25rem, 3.5vw, 3rem); }
+.review {
+  min-width: 0; background: white; padding: clamp(1rem, 2.1vw, 1.875rem);
+  border: 1px solid var(--line); border-radius: 12px;
 }
-
-.methods button:hover:not(:disabled, [aria-pressed="true"]) { background: var(--wash); }
-
-.methods button[aria-pressed="true"] {
-  border-block-end-color: var(--action-blue);
-  background: var(--guidance);
-  color: var(--action-blue);
-  font-weight: 650;
-}
-
-.methods button:focus-visible {
-  outline-offset: -5px;
-}
-
+.source { min-width: 0; display: grid; gap: 1rem; align-items: start; }
+.review > .actions { border-top: 1px solid var(--line); padding-top: 1rem; }
 .intakeForm {
   display: grid;
   gap: 1.15rem;
@@ -141,7 +135,7 @@
 
 .field input[type="file"]:hover::file-selector-button { background: var(--wash); }
 
-.example { display: none; font-size: .9rem; }
+.example { display: block; font-size: .9rem; }
 
 .example summary, .original summary {
   width: fit-content;
@@ -228,16 +222,11 @@
 .structureMoves blockquote { margin: .375rem 0; white-space: pre-wrap; }
 
 .sourceAside {
-  min-width: 0;
-  grid-column: 2;
-  grid-row: 1;
-  border-top: 2px solid var(--ink);
-  padding-top: .4rem;
+  min-width: 0; background: var(--wash); border: 1px solid var(--line); border-radius: 9px;
+  padding: .35rem .9rem;
 }
-
-.original summary { font-size: 1.06rem; }
-
-.sections { min-width: 0; grid-column: 1; grid-row: 1; border-top: 2px solid var(--ink); padding-top: .4rem; }
+.original summary { font-size: .94rem; }
+.sections { min-width: 0; }
 .cvSection + .cvSection { border-block-start: 1px solid var(--line); }
 
 .sectionHeader {
@@ -325,11 +314,16 @@
 .confirmedList p { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 @media (max-width: 760px) {
-  .sections, .sourceAside { grid-column: auto; grid-row: auto; }
-  .sourceAside { border-block: 1px solid var(--line); padding: .5rem 0; }
+  .reviewLayout { grid-template-columns: minmax(0, 1fr); }
+  .start { margin-top: 0; }
+  .options button { padding: .9rem; gap: .65rem; }
+  .options strong { font-size: 1rem; }
+  .options button > svg { width: 36px; height: 36px; padding: 8px; }
+  .options button > span:first-child { padding: .45rem; }
+  .methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .methods button { font-size: .79rem; padding-inline: .22rem; }
   .originalText { max-block-size: 18rem; }
-  .example { display: block; }
-  .manualAside { display: none; }
+
 }
 
 @media (max-width: 430px) {
@@ -346,20 +340,13 @@
 
 .guidedReview {
   display: grid;
-  grid-column: 1;
-  grid-row: 1;
-  gap: 1.3rem;
-  border-top: 2px solid var(--ink);
-  padding-top: 1.12rem;
+  min-width: 0; gap: 1.3rem;
 }
 .intakeForm .field input:not([type="file"]), .guidedReview .field input {
   min-height: 44px;
   border: 1px solid var(--control-line);
   border-radius: var(--radius);
   padding: .58rem .72rem;
-}
-@media (max-width: 760px) {
-  .guidedReview { grid-row: auto; }
 }
 .confirmedContribution + .confirmedContribution { border-block-start: 1px solid var(--line); padding-block-start: .9rem; }
 .confirmedContribution p { white-space: pre-wrap; margin-top: .3rem; }

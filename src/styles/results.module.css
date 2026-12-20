@@ -8,14 +8,70 @@
 .header p { max-width: 64ch; font-size: 1.025rem; }
 .layout { display: grid; grid-template-columns: var(--flow-columns); gap: var(--flow-gap); align-items: start; }
 .column, .aside { min-width: 0; }
-.panel, .aside, .decision { border-top: 2px solid var(--ink); padding-top: 1.1rem; }
+.panel, .aside, .decision, .authPanel, .empty, .savePanel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: white;
+  padding: clamp(1rem, 2vw, 1.75rem);
+  border-radius: 12px;
+}
+.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.compareIntro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: start; margin-bottom: 1.5rem; }
+.compareIntro .header { margin: 0; }
+.compareIntro .aside { gap: .15rem; padding: 1.25rem; font-size: .89rem; }
+.compareIntro .aside > span { margin-bottom: .25rem; font-size: .69rem; }
+.compareIntro .aside .roleFacts { padding-top: .65rem; margin-top: .6rem; border-top: 1px solid var(--line); }
+.compareIntro .aside a { font-size: .84rem; font-weight: 600; }
+.nextStep { justify-content: space-between; margin-top: 1.15rem; }
+.pair .aside h2 { font-size: 1.35rem; }
+.pair .aside h3 { font-size: 1.05rem; }
+.workspace:has(> .authPanel) {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem; align-items: center;
+}
+.workspace:has(> .authPanel) > :global(.back-link) { grid-column: 1 / -1; }
+.authPanel > p { color: var(--muted); }
+.authPanel .form .primary { width: 100%; }
+.authPanel .form > button { justify-self: center; }
+@media (max-width: 760px) {
+  .workspace:has(> .authPanel), .compareIntro, .pair { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+  .workspace:has(> .authPanel) .header { margin: 0; }
+}
 .aside { display: grid; gap: .85rem; }
 .aside h2 { font-size: 1.06rem; }
 .aside a { width: fit-content; }
 .panel > h2 { margin-bottom: 1rem; }
-.row { padding-block: 1.1rem 1.3rem; border-bottom: 1px solid var(--line); }
-.row h3 { font-size: 1.15rem; line-height: 1.35; margin-block: .5rem; }
-.row > p, .note { font-size: .925rem; }
+.evidence, .compactEvidence { container-type: inline-size; }
+.columnTitles { display: none; }
+.row { display: grid; gap: .8rem; padding-block: 1.2rem; border-top: 1px solid var(--line); font-size: .94rem; }
+.row > div { min-width: 0; }
+.row:last-child { border-bottom: 1px solid var(--line); }
+.row h3 { font-size: 1.05rem; line-height: 1.35; margin-bottom: .25rem; }
+.row .quote { margin: 0 0 .6rem; padding: 0; border: 0; }
+.row .quote p { font-weight: 610; margin-top: .2rem; }
+.row .quote span, .row .note { font-size: .82rem; }
+.row > div:last-child > p, .note { font-size: .915rem; color: var(--muted); }
+.indicator { display: flex; align-items: flex-start; gap: .45rem; font-size: .86rem; font-weight: 650; }
+.correct {
+  display: inline-flex; gap: .4rem; font-size: .82rem; font-weight: 600;
+  min-height: 44px; align-items: center; text-decoration: none;
+}
+.correct:hover { text-decoration: underline; }
+.correct svg { width: 16px; height: 16px; }
+.indicator svg { flex: none; margin-top: 1px; }
+@container (min-width: 43rem) {
+  .evidence .row, .columnTitles {
+    display: grid; grid-template-columns: 1.1fr .95fr 1.5fr; gap: 1.25rem; padding-inline: .9rem;
+  }
+  .columnTitles {
+    font-size: .715rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase;
+    font-weight: 650; padding-block: .65rem; border-bottom: 2px solid var(--ink);
+  }
+  .evidence .row:nth-child(odd) { background: var(--paper); }
+}
+@container (min-width: 26rem) {
+  .compactEvidence .row { grid-template-columns: 1.1fr 1fr; }
+}
 .row .question { margin-top: .5rem; font-weight: 550; }
 .labels, .actions { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
 .labels > span { padding: .12rem .5rem; border-radius: 4px; font-weight: 620; font-size: .77rem; }
@@ -45,15 +101,22 @@
 .form > button { justify-self: start; }
 .formError:not(:empty) { color: #991b1b; background: #fef2f2; padding: .65rem .85rem; }
 .formError:empty { display: none; }
-.form fieldset { border: 0; padding: 0; margin: 0; }
+.form fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
 .form legend, .form > label { font-weight: 600; }
-.form textarea, .form input:not([type=radio]) { display: block; width: 100%; padding: .55rem .7rem; margin-top: .35rem; border: 1px solid var(--control-line); border-radius: 4px; background: white; font-weight: 400; }
+.form textarea, .form input:not([type=radio]) { display: block; width: 100%; padding: .55rem .7rem; margin-top: .35rem; border: 1px solid var(--control-line); border-radius: var(--radius); background: var(--paper); font-weight: 400; font-size: 1rem; }
 .form textarea { resize: vertical; }
-.choice { display: flex; align-items: center; gap: .6rem; min-height: 44px; }
+.choice {
+  display: flex; align-items: center; gap: .6rem; min-height: 48px; margin-top: .55rem;
+  border-radius: var(--radius); padding: .6rem .8rem; cursor: pointer;
+  border: 1px solid var(--line); font-size: .91rem; font-weight: 600;
+}
+.choice input { flex: none; width: 1rem; height: 1rem; margin: 0; }
+.choice:hover { border-color: var(--control-line); }
+.choice:has(:checked) { background: var(--guidance); border-color: var(--action-blue); }
 .form .primary { justify-self: start; }
-.empty { max-width: 42rem; border-top: 2px solid; padding-block: 1.1rem; }
+.empty { max-width: 42rem; }
 .empty p { margin: .6rem 0 1rem; }
-.savePanel { margin-top: 1.4rem; padding-top: 1.1rem; border-top: 2px solid var(--ink); }
+.savePanel { margin-top: 1.4rem; }
 .savePanel, .authPanel { display: grid; gap: .75rem; }
 .saveConfirmation { flex-basis: 100%; font-size: .9rem; }
 .saveDialog {
@@ -67,7 +130,7 @@
 }
 .saveDialog[open] { display: grid; gap: .75rem; }
 .saveDialog::backdrop { background: rgb(17 24 39 / 42%); }
-.authPanel { max-width: 29rem; padding-block: 1.1rem; border-top: 2px solid var(--ink); }
+.authPanel { width: 100%; max-width: 34rem; }
 .accountBar { display: flex; gap: .5rem 1rem; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
 .savedList { margin: .85rem 0; padding: 0; list-style: none; }
 .savedRole { display: grid; gap: .45rem; padding: .85rem 0; border-top: 1px solid var(--line); }

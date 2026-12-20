@@ -7,6 +7,7 @@ import { readPostingSession } from "../lib/guest-session.ts";
 import { samePostingSource, type PostingSource } from "../lib/postings/posting.ts";
 import { internshipKey, internshipSnapshot, type InternshipSnapshot, type SavedInternship } from "../lib/saved/saved-internships.ts";
 import { jsonRequest, savedRequest, SavedRequestError } from "../lib/saved/saved-internship-client.ts";
+import FlowNavigation from "./flow-navigation";
 import AccountForm from "./account-form.tsx";
 import styles from "../styles/results.module.css";
 
@@ -98,14 +99,28 @@ export default function SaveInternship({ source, evidence, sessionKey, toolbar =
     const failed = phase === "error";
     const busy = phase === "busy";
     return <div>
-      <button className="back-link" type="button" disabled={busy} onClick={cancel}>
-        <span className="arrow" aria-hidden="true" />{focused.fromDecision ? "Back to decision" : "Back to comparison"}
-      </button>
-      <header className={styles.header}><h1 ref={saveTitle} tabIndex={-1}>{busy ? "Saving internship…" : failed
+      <FlowNavigation step={4}>
+        <button className="back-link" type="button" disabled={busy} onClick={cancel}>
+          <span className="arrow" aria-hidden="true" />{focused.fromDecision ? "Back to decision" : "Back to comparison"}
+        </button>
+      </FlowNavigation>
+      <header className={styles.header}><span className="flow-label">Keep your work</span><h1 ref={saveTitle} tabIndex={-1}>{busy ? "Saving internship…" : failed
         ? decision ? "Save your decision" : "Save this internship"
         : decision ? "Keep this decision" : "Keep this internship"}</h1>
         <p dir="auto">{focused.role}</p></header>
-      <div className={styles.layout}>
+      <div className={styles.layout + " " + styles.pair}>
+        <aside className={styles.aside}><h2>What you’ll keep</h2>
+          <p dir="auto">{focused.role}</p>
+          <p className={styles.note}>Your saved comparison includes the posting and supporting evidence. Your full CV stays out of the saved record.</p>
+          {decision && <>
+            <h3>Your decision</h3>
+            <dl className={styles.facts + " " + styles.roleFacts}>
+              <div><dt>Next action</dt><dd>{decision.action}</dd></div>
+              <div><dt>Reason</dt><dd dir="auto">{decision.reason || "No reason added"}</dd></div>
+              <div><dt>Open question</dt><dd dir="auto">{decision.question || "No question added"}</dd></div>
+            </dl>
+          </>}
+        </aside>
         <section className={styles.panel} aria-labelledby="focused-save-title">
           <h2 id="focused-save-title">{failed ? "Save interrupted" : busy ? "Saving your work" : "Sign in to save"}</h2>
           {phase === "sign-in" && <><p className={styles.note}>Sign in to reopen this decision on another device.</p>
@@ -118,13 +133,6 @@ export default function SaveInternship({ source, evidence, sessionKey, toolbar =
               <button type="button" className={styles.text} onClick={cancel}>Keep editing</button>
             </div></>}
         </section>
-        {decision && <aside className={styles.aside}><h2>Your decision</h2>
-          <dl className={styles.facts + " " + styles.roleFacts}>
-            <div><dt>Next action</dt><dd>{decision.action}</dd></div>
-            <div><dt>Reason</dt><dd dir="auto">{decision.reason || "No reason added"}</dd></div>
-            <div><dt>Open question</dt><dd dir="auto">{decision.question || "No question added"}</dd></div>
-          </dl>
-        </aside>}
       </div>
     </div>;
   }

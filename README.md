@@ -6,7 +6,7 @@ Internship Coach helps Al Akhawayn University students check whether an internsh
 
 ## Try it without an account
 
-1. Open [Prepare my CV for this internship](https://internship-coach.vercel.app/prepare). Paste the [fictional Atlas Studio posting](https://raw.githubusercontent.com/redaalch/internship-coach/main/docs/example-posting.md) into **Posting text**.
+1. Open [Prepare my CV for this internship](https://internship-coach.vercel.app/prepare). Choose **Use a fictional example** to fill in both inputs and skip to step 3. To try manual entry, paste the [fictional Atlas Studio posting](https://raw.githubusercontent.com/redaalch/internship-coach/main/docs/example-posting.md) into **Posting text**.
 2. In **What did you do?**, paste the following example.
 
    > My teammate built the API. I tested six endpoints and documented the failures. I plan to deploy it to AWS.
@@ -14,7 +14,7 @@ Internship Coach helps Al Akhawayn University students check whether an internsh
 3. Choose **Prepare CV draft**. API testing has supporting evidence. AWS deployment remains a required gap because it is still a plan. Docker appears separately as preferred.
 4. Choose **Edit draft** to change the wording, then **Update draft** and **Print or save PDF**. Check that the CV credits the student with testing the endpoints and leaves out the teammate’s work.
 
-The [guided comparison](https://internship-coach.vercel.app/posting) lets you check dates and requirements before adding experience. You can also [start with a CV](https://internship-coach.vercel.app/experience), identify your part in a group project and reuse confirmed experience in the same tab.
+The [guided comparison](https://internship-coach.vercel.app/posting) lets you check dates and requirements before adding experience. Select **Clarify or correct** beside a requirement to revise your contribution and compare again. You can also [start with a CV](https://internship-coach.vercel.app/experience), identify your part in a group project and reuse confirmed experience in the same tab.
 
 **Saving across visits** requires an account. Choose **Save internship** to sign in or register. If prompted, confirm your email before signing in. In [Saved internships](https://internship-coach.vercel.app/saved-internships), reopen a comparison, edit a decision, record an employer question or compare two roles side by side.
 
@@ -110,6 +110,7 @@ For browser checks, run `npx playwright install chromium` in a second terminal o
 | Command | Required setup and coverage |
 | --- | --- |
 | `npm run test:demo` | Local app and Poppler. Checks all five sample paths, keyboard focus, narrow screens, reset and PDF output. |
+| `node tests/e2e/workspace.mjs` | App with Supabase configured. Checks the guest CV, guided comparison, evidence correction and sign-in screens at five widths. Set `COACH_CAPTURE_DIR` to keep screenshots. |
 | `node tests/e2e/prepare-cv.local.mjs` | Native reader and local Supabase settings. Checks requirement gaps, editing, recovery, the sign-in prompt and printed text. |
 | `node tests/e2e/saved-internships.local.mjs` | Running local Supabase and local app. Creates fictional accounts to check ownership, retries, revisions and saved order. |
 | `node tests/e2e/browser-ocr.mjs` | App started or built with `NEXT_PUBLIC_PDF_READER=browser`. Checks four PDF fixtures while blocking uploads. |
