@@ -1,0 +1,23 @@
+{
+  "sampleOnly": true,
+  "role": "Events Intern",
+  "posting": "Track expenses and make charts in Excel.",
+  "experience": "I keep track of spending for our student club.",
+  "clarify": "Have you ever made a chart in Excel?",
+  "studentAnswer": "No, I’ve never made one. I just keep our club’s receipts.",
+  "project": "Turn your club’s receipts into an Excel chart.",
+  "dataFile": "club-expenses.csv",
+  "currency": "MAD",
+  "guides": [
+    {
+      "title": "Use AutoSum",
+      "url": "https://support.microsoft.com/en-us/excel/use-autosum-to-sum-numbers-in-excel"
+    },
+    {
+      "title": "Make a chart",
+      "url": "https://support.microsoft.com/en-us/excel/creating-charts-from-start-to-finish"
+    }
+  ],
+  "studentReflection": "I made the chart. Half our spending went to snacks.",
+  "proposedLine": "I made an Excel chart showing how our club spent 600 MAD on snacks, travel and printing."
+}

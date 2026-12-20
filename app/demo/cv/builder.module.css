@@ -1,0 +1,112 @@
+.builder { padding-bottom: 48px; }
+.builder .bar, .tools, .editorTitle, .layouts, .entryNav, .lineActions, .builder .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.builder .bar { margin-bottom: 12px; }
+.bar button:hover { color: var(--blue); text-decoration: underline; }
+.tools { margin-bottom: 27px; }
+.tools h1 { font-size: clamp(2.15rem, 3.4vw, 3rem); }
+.layouts { gap: 3px; border: 1px solid var(--line); border-radius: 10px; background: white; padding: 3px; }
+.layouts button { padding: 6px 15px; min-height: 44px; border-radius: 7px; font-size: .91rem; font-weight: 570; }
+.layouts button:hover, .row:hover { background: var(--soft); }
+.layouts button[aria-pressed=true], .toggle button[aria-pressed=true] { background: #e9efff; color: #183eab; font-weight: 680; }
+.mini {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  width: 20px; height: 26px; border: 1px solid #8a94a7; border-radius: 2px; padding: 4px 2px;
+  background: white;
+}
+.mini i { width: 100%; background: #909bae; height: 1px; }
+.mini i:first-child { height: 3px; margin-bottom: 2px; width: 65%; background: var(--blue); }
+.mini[data-style="Classic"] i:first-child { background: #182439; align-self: center; }
+.mini[data-style="Column"] { background: linear-gradient(to right, #144b45 32%, white 32%); padding-left: 7px; }
+.mini[data-style="Column"] i:first-child { background: #144b45; }
+.columns { display: grid; align-items: start; grid-template-columns: minmax(330px, .72fr) 1fr; gap: clamp(26px, 4.8vw, 65px); }
+.editor { padding-top: 9px; border-top: 2px solid var(--ink); }
+.editorTitle { min-height: 48px; margin-bottom: 8px; }
+.editorTitle h2 { font-size: 1.38rem; }
+.section { border-block-start: 1px solid var(--line); }
+.section:last-of-type { border-block-end: 1px solid var(--line); }
+.builder .row { width: 100%; min-height: 52px; font-size: 1.04rem; letter-spacing: -.015em; padding: 0 3px; }
+.row svg { color: var(--muted); }
+.row[aria-expanded=true], .row[aria-expanded=true] svg { color: var(--blue); }
+.row[aria-expanded=true] svg { transform: rotate(90deg); }
+.form { padding: 0 3px 15px; }
+.entryNav { flex-wrap: wrap; }
+.entryNav select { flex: 1; min-width: 48%; }
+.builder .fields { display: grid; grid-template-columns: 1.6fr 1fr; gap: 0 12px; }
+.fields label:only-child, .fields label:nth-child(n+3) { grid-column: 1/-1; }
+.fields label, .line label { font-size: .9rem; }
+.builder .fields :is(input, textarea), .builder .form :is(select, textarea) { background: white; font-size: 1rem; }
+.line { margin-top: 13px; }
+.line label, .assist label { margin-top: 0; }
+.line > div:first-child { min-height: 40px; }
+.line textarea { display: block; }
+.lineActions { margin-top: 8px; gap: 6px; flex-wrap: wrap; }
+.builder .ask { padding: 6px 14px; background: white; border: 1px solid #a5b7eb; color: var(--blue); border-radius: 8px; }
+.builder .ask:hover { background: var(--tint); }
+.builder .ask:disabled { border-color: var(--line); color: var(--muted); }
+.builder .remove { margin-left: auto; width: 44px; color: var(--muted); }
+.remove:hover { color: #9f2922; }
+.status:not(:empty) { font-size: .94rem; color: #14613e; }
+.note { margin: 18px 0; font-size: .88rem; }
+.links { display: grid; justify-items: start; }
+.scroll { border: 1px solid var(--line); background: white; }
+.builder .toggle, .builder .zoom { display: none; }
+.assist h3 { margin-top: 24px; }
+.assist blockquote {
+  margin: 9px 0 15px; background: var(--soft); border-radius: 8px;
+  padding: 15px; font-size: 1rem; white-space: pre-wrap; max-height: 22vh; overflow-y: auto;
+}
+.assist textarea { background: white; font-size: 1rem; }
+.assist form > div:first-child { min-height: 42px; }
+.assist form > div:first-child button { flex: none; }
+.alternatives { border: 0; padding: 0; margin: 20px 0 6px; }
+.alternatives legend { padding: 0; font-weight: 650; font-size: .96rem; }
+.assist .alternatives label {
+  cursor: pointer; display: flex; align-items: start; gap: 12px; margin-top: 10px;
+  border: 1px solid var(--line); border-radius: 9px; padding: 14px;
+  font-size: .98rem; font-weight: 430;
+}
+.alternatives label:has(:checked) { background: var(--tint); border-color: var(--blue); }
+.alternatives b { display: block; margin-bottom: 4px; }
+@media (min-width: 801px) {
+  .preview { position: sticky; top: 16px; }
+}
+@media (max-width: 1000px) {
+  .layouts button { padding-inline: 10px; gap: 6px; }
+  .builder .fields { grid-template-columns: 1fr; }
+}
+@media screen and (max-width: 800px) {
+  .builder .bar { margin-bottom: 8px; }
+  .tools { display: grid; grid-template-columns: 1fr auto; gap: 18px; margin-bottom: 15px; }
+  .tools h1 { font-size: clamp(1.64rem, 6.4vw, 2rem); }
+  .builder .tools > button { font-size: .83rem; padding-inline: 10px; gap: 6px; }
+  .layouts { grid-area: 2 / 1 / 3 / -1; }
+  .builder .toggle { display: flex; border-block-end: 1px solid var(--line); margin-bottom: 16px; }
+  .layouts button, .toggle button { flex: 1; font-size: .875rem; padding-inline: 5px; }
+  .toggle button[aria-pressed=true] { border-bottom: 2px solid var(--blue); background: transparent; }
+  .columns { display: block; }
+  .editor { border: none; padding: 0; }
+  .editorTitle { margin-bottom: 4px; }
+  .builder[data-preview="true"] .editor, .builder[data-preview="false"] .preview { display: none; }
+  .builder .zoom { display: flex; margin-left: auto; color: var(--blue); text-decoration: underline; }
+  .scroll { overflow-x: auto; }
+  .scroll[data-zoom="true"] > div { min-width: 690px; }
+}
+@media screen and (max-width: 379px) {
+  .tools { column-gap: 6px; }
+  .builder .tools > button svg { display: none; }
+  .layouts button { padding: 3px; }
+  .mini { width: 17px; height: 22px; }
+}
+@media print {
+  :global(html):has(.builder), :global(body):has(.builder) { background: white; }
+  :global(body):has(.builder) > :global(.skip-link),
+  .builder > :not(.columns), .columns > :not(.preview), .builder .zoom { display: none !important; }
+  .builder, .columns, .preview, .scroll {
+    display: block; position: static; margin: 0; padding: 0; overflow: visible; border: none; background: none;
+  }
+}

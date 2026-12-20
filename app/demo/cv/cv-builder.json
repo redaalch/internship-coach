@@ -1,0 +1,27 @@
+{
+  "sampleOnly": true,
+  "name": "Salma Idrissi",
+  "location": "Ifrane, Morocco",
+  "education": "BA in Communication Studies",
+  "school": "Al Akhawayn University in Ifrane (AUI)",
+  "dates": "2024–2027",
+  "templates": [
+    "Classic",
+    "Studio",
+    "Column"
+  ],
+  "exampleTemplate": "Studio",
+  "project": {
+    "sourceId": "film-club",
+    "title": "Film Club",
+    "year": 2026,
+    "original": "Made posters for movie nights.",
+    "studentRequest": "I made six in Figma. Can you give me a detailed version and a short one?",
+    "requiresStudentFacts": [
+      "six posters",
+      "Figma"
+    ],
+    "detailed": "Designed six posters in Figma to promote the film club’s movie nights.",
+    "shorter": "Designed six film club posters in Figma."
+  }
+}

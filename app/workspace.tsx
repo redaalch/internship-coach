@@ -1,0 +1,21 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+
+export default function Workspace({ children }: { children: ReactNode }) {
+  if (usePathname() === "/demo") return children;
+  return <>
+    <header className="masthead">
+      <div className="container masthead-content">
+        <Link className="brand" href="/">
+          <span className="brand-mark" aria-hidden="true" />
+          Internship Coach
+        </Link>
+        <nav aria-label="Workspace"><Link href="/saved-internships">Saved internships</Link></nav>
+      </div>
+    </header>
+    <main id="main" className="container" tabIndex={-1}>{children}</main>
+  </>;
+}

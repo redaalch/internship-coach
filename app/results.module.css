@@ -1,0 +1,219 @@
+.workspace {
+  padding-block: var(--flow-top) 4.5rem;
+  overflow-wrap: anywhere;
+}
+.header { margin-block: var(--flow-heading-space); }
+.mobileRole { display: none; }
+.header p, .blank { margin-top: .6rem; color: var(--muted); }
+.header p { max-width: 64ch; font-size: 1.025rem; }
+.layout { display: grid; grid-template-columns: var(--flow-columns); gap: var(--flow-gap); align-items: start; }
+.column, .aside { min-width: 0; }
+.panel, .aside, .decision { border-top: 2px solid var(--ink); padding-top: 1.1rem; }
+.aside { display: grid; gap: .85rem; }
+.aside h2 { font-size: 1.06rem; }
+.aside a { width: fit-content; }
+.panel > h2 { margin-bottom: 1rem; }
+.row { padding-block: 1.1rem 1.3rem; border-bottom: 1px solid var(--line); }
+.row h3 { font-size: 1.15rem; line-height: 1.35; margin-block: .5rem; }
+.row > p, .note { font-size: .925rem; }
+.row .question { margin-top: .5rem; font-weight: 550; }
+.labels, .actions { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.labels > span { padding: .12rem .5rem; border-radius: 4px; font-weight: 620; font-size: .77rem; }
+.priority { border: 1px solid var(--line); }
+.supported { color: #166534; background: #ecfdf3; }
+.clarify, .notice { color: #854d0e; background: #fffbeb; }
+.missing { color: #475569; background: #f1f5f9; }
+.notice { padding: .75rem 1rem; margin-bottom: .85rem; }
+.quote { margin: .75rem 0; padding-inline-start: .9rem; border-inline-start: 3px solid var(--line); }
+.quote span, .facts dt { font-size: .8rem; color: var(--muted); }
+.quote p, .facts dd { white-space: pre-line; }
+.facts { margin: 0; }
+.roleFacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0 0 .75rem; }
+.note { color: var(--muted); }
+.decision { margin-top: 1.4rem; }
+.decision h2 { margin-bottom: 1rem; }
+.workspace [role=status]:empty { display: none; }
+.decision [role=status]:not(:empty) { margin-bottom: .75rem; }
+.primary { composes: button-primary from global; padding: .65rem 1rem; font-size: .94rem; font-weight: 600; }
+.secondary { composes: button-secondary from global; padding: .65rem 1rem; font-size: .94rem; font-weight: 600; }
+.text { composes: text-action from global; font-size: .94rem; font-weight: 600; }
+.tools { display: grid; justify-items: start; gap: .3rem; }
+.tools a { display: inline-flex; align-items: center; min-height: 44px; }
+.form { display: grid; gap: 1rem; }
+.form > button { justify-self: start; }
+.formError:not(:empty) { color: #991b1b; background: #fef2f2; padding: .65rem .85rem; }
+.formError:empty { display: none; }
+.form fieldset { border: 0; padding: 0; margin: 0; }
+.form legend, .form > label { font-weight: 600; }
+.form textarea, .form input:not([type=radio]) { display: block; width: 100%; padding: .55rem .7rem; margin-top: .35rem; border: 1px solid var(--control-line); border-radius: 4px; background: white; font-weight: 400; }
+.form textarea { resize: vertical; }
+.choice { display: flex; align-items: center; gap: .6rem; min-height: 44px; }
+.form .primary { justify-self: start; }
+.empty { max-width: 42rem; border-top: 2px solid; padding-block: 1.1rem; }
+.empty p { margin: .6rem 0 1rem; }
+.savePanel { margin-top: 1.4rem; padding-top: 1.1rem; border-top: 2px solid var(--ink); }
+.savePanel, .authPanel { display: grid; gap: .75rem; }
+.saveConfirmation { flex-basis: 100%; font-size: .9rem; }
+.saveDialog {
+  width: min(28rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+}
+.saveDialog[open] { display: grid; gap: .75rem; }
+.saveDialog::backdrop { background: rgb(17 24 39 / 42%); }
+.authPanel { max-width: 29rem; padding-block: 1.1rem; border-top: 2px solid var(--ink); }
+.accountBar { display: flex; gap: .5rem 1rem; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.savedList { margin: .85rem 0; padding: 0; list-style: none; }
+.savedRole { display: grid; gap: .45rem; padding: .85rem 0; border-top: 1px solid var(--line); }
+.roleHeading { display: flex; align-items: center; gap: .5rem; }
+.selectRole { display: inline-grid; place-items: center; width: 44px; min-height: 44px; margin-inline: -.65rem 0; flex: none; cursor: pointer; }
+.selectRole input { width: 1.05rem; height: 1.05rem; }
+.roleTitle { display: grid; gap: .2rem; }
+.roleTitle h3 { font-size: 1.12rem; }
+.cardFacts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 0; }
+.cardFacts dt { color: var(--muted); font-size: .8rem; font-weight: 600; }
+.cardFacts dd { margin: 0; font-weight: 600; }
+.savedRole .actions { gap: .4rem 1.25rem; }
+.questionSummary { border-top: 1px solid var(--line); padding-top: .75rem; white-space: pre-line; }
+.questionSummary a { font-weight: 600; }
+.questionSummary p { margin-top: .25rem; }
+.matrix { width: 100%; table-layout: fixed; border-collapse: collapse; border-top: 2px solid var(--ink); background: white; }
+.matrix th, .matrix td { padding: .85rem .95rem; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
+.matrix th { font-weight: 600; }
+.matrix :is(th, td):first-child { width: 24%; }
+.matrix td, .matrixGroup dd { white-space: pre-line; }
+.matrixEvidence { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
+.matrixEvidence li { display: grid; gap: .1rem; }
+.matrixEvidence summary { min-height: 44px; padding-block: .55rem; }
+.mobileMatrix { display: none; }
+.visuallyHidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.document {
+  --cv-ink: #17252d;
+  --cv-muted: #42555e;
+  --cv-accent: #20554e;
+  --cv-rule: #a9bfba;
+  width: 100%;
+  max-width: 47.5rem;
+  min-width: 0;
+  margin-inline: auto;
+  background: white;
+  color: var(--cv-ink);
+  border: 1px solid #d8e0dd;
+  padding: clamp(1.55rem, 3.2vw, 3.2rem) clamp(1.5rem, 3.4vw, 3.3rem);
+  font-size: .98rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.document .cvHeader h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3vw, 2.8rem);
+  font-weight: 720;
+  letter-spacing: -.034em;
+  text-wrap: wrap;
+}
+.document .contact {
+  margin-block-start: .45rem;
+  color: var(--cv-muted);
+  font-size: .9rem;
+  white-space: normal;
+}
+.cvSection + .cvSection, .cvHeader + .cvSection { margin-block-start: 1.2rem; }
+.cvSectionTitle {
+  margin-block-end: .58rem;
+  padding-block-start: .4rem;
+  border-block-start: 1px solid var(--cv-rule);
+  color: var(--cv-accent);
+  font-size: 1.125em;
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+.cvEntry + .cvEntry { margin-block-start: .85rem; }
+.cvEntryTitle {
+  margin: 0 0 .15em;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.cvMetadata { color: var(--cv-muted); font-size: .9em; }
+.cvBullets {
+  margin: .27em 0 0;
+  padding-inline-start: 1.15em;
+  list-style: disc;
+}
+.cvBullets li::marker { font-size: .8em; }
+.cvBullets li + li { margin-block-start: .21em; }
+.document p, .cvEntryTitle { white-space: pre-line; }
+.cvEntry > p + p { margin-block-start: .21em; }
+.cvPaper, .cvPaper > tbody, .cvPaper > tbody > tr, .cvPaper > tbody > tr > td { display: contents; }
+.cvPaper > :is(thead, tfoot) { display: none; }
+@media (max-width: 760px) {
+  .header .mobileRole { display: block; color: var(--ink); font-weight: 600; }
+  .document { padding: 1.4rem clamp(.95rem, 5vw, 1.6rem) 1.65rem; font-size: 1rem; }
+  .matrix { display: none; }
+  .mobileMatrix { display: grid; gap: 1.1rem; }
+  .matrixGroup { border-top: 2px solid var(--ink); padding-block-start: .9rem; }
+  .matrixGroup h2 { font-size: 1.04rem; }
+  .matrixGroup dl { margin: .6rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .matrixGroup dt { font-weight: 550; font-size: .84rem; line-height: 1.35; color: var(--muted); }
+  .matrixGroup dd { margin: .15rem 0 0; }
+}
+@media (max-width: 430px) {
+  .header p { font-size: 1rem; }
+  :is(.actions, .tools) > .primary { width: 100%; }
+  .matrixEvidence { font-size: .9rem; }
+}
+@page coachCv { size: A4; margin: 0; }
+
+@media print {
+  :global(html):has(.document), :global(body):has(.document) { background: white; }
+  :global(body):has(.document) > :not(:global(main)), .screenOnly, .aside { display: none !important; }
+  :global(main.container):has(.document) { page: coachCv; width: 100%; margin: 0; }
+  .workspace { padding: 0; }
+  .layout { display: block; }
+  /* Chrome can override @page margins. Repeat the vertical gutters with each printed fragment. */
+  .cvPaper { display: table; table-layout: fixed; border-collapse: collapse; width: 100%; }
+  .cvPaper > thead { display: table-header-group; break-inside: avoid; }
+  .cvPaper > tfoot { display: table-footer-group; break-inside: avoid; }
+  .cvPaper > tbody { display: table-row-group; }
+  .cvPaper > :is(thead, tbody, tfoot) > tr { display: table-row; }
+  .cvPaper > :is(thead, tbody, tfoot) > tr > td { display: table-cell; padding: 0; vertical-align: top; }
+  .cvPaper > :is(thead, tfoot) td { height: 19mm; }
+  .document {
+    max-width: none;
+    margin: 0;
+    border: 0;
+    padding: 0 19mm;
+    font-size: 11pt;
+    line-height: 1.34;
+  }
+  .document .cvHeader h2 { font-size: 26pt; }
+  .document .contact { font-size: 10pt; }
+  .cvHeader + .cvSection, .cvSection + .cvSection { margin-block-start: 12pt; }
+  .cvEntry + .cvEntry { margin-block-start: 8pt; }
+  .cvHeader, .cvEntryHeader { break-inside: avoid; }
+  .cvSectionTitle, .cvEntryTitle, .cvEntryHeader { break-after: avoid; }
+  .cvSectionTitle + *, .cvEntryHeader + * { break-before: avoid; }
+  .cvBullets { orphans: 2; widows: 2; }
+  .document p, .document li { orphans: 2; widows: 2; }
+  .cvBullets li:first-child { break-before: avoid; }
+}
+
+.refresh { display: grid; gap: 1.1rem; margin-bottom: 1.3rem; }
+.refresh .notice { margin: 0; background: var(--wash); color: var(--ink); }
+.refresh :is(.notice, .refreshError) strong { display: block; }
+.refreshError { border: 1px solid var(--control-line); border-radius: var(--radius); padding: .85rem 1rem; background: var(--wash); }
+.panel > form { margin-top: 1.1rem; }
+.panel > .form fieldset { border: 0; }
+.roleOrder { padding-inline-start: 1.5rem; margin-block: .85rem 1.1rem; }
+.roleOrder li { padding-block: .5rem; border-bottom: 1px solid var(--line); }
+.roleOrder button { margin-inline-start: .65rem; }
+.workspace :is(.actions, .tools) > .primary:not(:disabled)::after {
+  content: "→" / "";
+  margin-inline-start: .72rem;
+}

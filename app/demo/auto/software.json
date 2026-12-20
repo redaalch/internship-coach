@@ -1,0 +1,34 @@
+{
+  "sample_only": true,
+  "demo_date": "2027-05-14",
+  "student": "Salma",
+  "target_id": "01",
+  "posting": "Atlas Studio is hiring a Software Development Intern. You will build React interfaces and Node.js API routes for a collaborative writing product. Experience testing APIs is a plus. Apply by 15 May 2027.",
+  "cv_file_label": "Salma_CV.pdf",
+  "project": "Shared notes app",
+  "initial_cv": [
+    "I built the React note editor.",
+    "Our team used Node.js."
+  ],
+  "initial_letter_excerpt": "I built the editor for a shared notes app in React. Our team used Node.js for the backend.",
+  "correction": "I built the Node.js route that creates sharing links. I haven’t written API tests yet.",
+  "proposed_cv": [
+    "I built the React note editor.",
+    "I built the Node.js route that creates sharing links."
+  ],
+  "proposed_letter_excerpt": "I built the React editor for a shared notes app and wrote the Node.js route that creates sharing links.",
+  "recommendation": "T01",
+  "alternative": "T02",
+  "later_session": {
+    "demo_date": "2027-05-22",
+    "candidate_for_future_application": "04",
+    "fixture_link_only": "https://example.com/salma/notes/tests",
+    "example_test_output": [
+      "PASS Creates a link for a valid note",
+      "PASS Reports a missing note",
+      "PASS Refuses an unauthorized request"
+    ],
+    "personal_contribution": "I wrote all three tests for my sharing route. A teammate set up the test runner.",
+    "proposed_profile_line": "Wrote three API tests for sharing links, covering valid, missing and unauthorized requests."
+  }
+}

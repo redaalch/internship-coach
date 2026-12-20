@@ -1,0 +1,90 @@
+[
+  {
+    "id": "01",
+    "fictional_employer": "Atlas Studio",
+    "internship": "Software Development Intern",
+    "deadline": "2027-05-15",
+    "React": "required",
+    "Node.js": "required",
+    "API testing": "preferred",
+    "Docker": "",
+    "TypeScript": ""
+  },
+  {
+    "id": "02",
+    "fictional_employer": "Cedar Labs",
+    "internship": "Backend Intern",
+    "deadline": "2027-05-19",
+    "React": "",
+    "Node.js": "required",
+    "API testing": "required",
+    "Docker": "preferred",
+    "TypeScript": "required"
+  },
+  {
+    "id": "03",
+    "fictional_employer": "Paper Finch",
+    "internship": "Full Stack Intern",
+    "deadline": "2027-05-22",
+    "React": "required",
+    "Node.js": "required",
+    "API testing": "required",
+    "Docker": "preferred",
+    "TypeScript": "preferred"
+  },
+  {
+    "id": "04",
+    "fictional_employer": "Lantern Code",
+    "internship": "API Development Intern",
+    "deadline": "2027-05-25",
+    "React": "",
+    "Node.js": "required",
+    "API testing": "required",
+    "Docker": "required",
+    "TypeScript": ""
+  },
+  {
+    "id": "05",
+    "fictional_employer": "Orchard Works",
+    "internship": "Web Engineering Intern",
+    "deadline": "2027-05-29",
+    "React": "preferred",
+    "Node.js": "required",
+    "API testing": "preferred",
+    "Docker": "",
+    "TypeScript": "required"
+  },
+  {
+    "id": "06",
+    "fictional_employer": "June Systems",
+    "internship": "Platform Intern",
+    "deadline": "2027-06-01",
+    "React": "",
+    "Node.js": "preferred",
+    "API testing": "required",
+    "Docker": "required",
+    "TypeScript": ""
+  },
+  {
+    "id": "07",
+    "fictional_employer": "North Pier",
+    "internship": "Backend Engineering Intern",
+    "deadline": "2027-06-05",
+    "React": "",
+    "Node.js": "required",
+    "API testing": "",
+    "Docker": "preferred",
+    "TypeScript": ""
+  },
+  {
+    "id": "08",
+    "fictional_employer": "Olive Grove",
+    "internship": "Frontend Intern",
+    "deadline": "2027-06-10",
+    "React": "required",
+    "Node.js": "",
+    "API testing": "",
+    "Docker": "",
+    "TypeScript": "required"
+  }
+]

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "F01",
+    "area": "Frontend",
+    "project": "Build a searchable notes list",
+    "skills": "React | filtering",
+    "estimated_hours": "2 to 4",
+    "completion_example": "Demonstrate search and an empty result"
+  },
+  {
+    "id": "F02",
+    "area": "Frontend",
+    "project": "Recover an unsaved draft",
+    "skills": "React | local storage",
+    "estimated_hours": "3 to 5",
+    "completion_example": "Reload and restore an unsaved note"
+  },
+  {
+    "id": "F03",
+    "area": "Frontend",
+    "project": "Add keyboard navigation to a menu",
+    "skills": "Accessibility | focus",
+    "estimated_hours": "2 to 4",
+    "completion_example": "Open and close a menu using only the keyboard"
+  },
+  {
+    "id": "F04",
+    "area": "Frontend",
+    "project": "Type the notes editor",
+    "skills": "React | TypeScript",
+    "estimated_hours": "4 to 6",
+    "completion_example": "Check two editor states with typed props"
+  },
+  {
+    "id": "F05",
+    "area": "Frontend",
+    "project": "Compare two note versions",
+    "skills": "React | responsive layout",
+    "estimated_hours": "4 to 7",
+    "completion_example": "Review changes on desktop and phone"
+  },
+  {
+    "id": "F06",
+    "area": "Frontend",
+    "project": "Queue offline edits",
+    "skills": "Offline UI | state management",
+    "estimated_hours": "6 to 10",
+    "completion_example": "Reconnect and show unsent edits being synchronized"
+  },
+  {
+    "id": "B01",
+    "area": "Backend",
+    "project": "Add a note search endpoint",
+    "skills": "Node.js | API design",
+    "estimated_hours": "3 to 5",
+    "completion_example": "Return a filtered and paginated result"
+  },
+  {
+    "id": "B02",
+    "area": "Backend",
+    "project": "Build a task API",
+    "skills": "Node.js | validation",
+    "estimated_hours": "4 to 7",
+    "completion_example": "Create and update tasks with invalid inputs handled"
+  },
+  {
+    "id": "B03",
+    "area": "Backend",
+    "project": "Add link expiry",
+    "skills": "Node.js | date handling",
+    "estimated_hours": "3 to 5",
+    "completion_example": "Demonstrate an active and an expired link"
+  },
+  {
+    "id": "B04",
+    "area": "Backend",
+    "project": "Export notes as Markdown",
+    "skills": "Node.js | file handling",
+    "estimated_hours": "2 to 4",
+    "completion_example": "Export a sample note and preserve its headings"
+  },
+  {
+    "id": "B05",
+    "area": "Backend",
+    "project": "Send a live editing indicator",
+    "skills": "WebSockets | Node.js",
+    "estimated_hours": "5 to 8",
+    "completion_example": "Show two browser sessions receiving updates"
+  },
+  {
+    "id": "B06",
+    "area": "Backend",
+    "project": "Generate weekly activity summaries",
+    "skills": "Node.js | background jobs",
+    "estimated_hours": "4 to 7",
+    "completion_example": "Generate one summary per test week"
+  },
+  {
+    "id": "D01",
+    "area": "Databases",
+    "project": "Model shared notebooks",
+    "skills": "SQL | data modeling",
+    "estimated_hours": "3 to 5",
+    "completion_example": "Show notebook membership and ownership in a diagram and query"
+  },
+  {
+    "id": "D02",
+    "area": "Databases",
+    "project": "Index a note search",
+    "skills": "MongoDB | indexing",
+    "estimated_hours": "3 to 6",
+    "completion_example": "Compare query plans on the same sample data"
+  },
+  {
+    "id": "D03",
+    "area": "Databases",
+    "project": "Build a tag filter",
+    "skills": "SQL | joins",
+    "estimated_hours": "2 to 4",
+    "completion_example": "Find notes that contain two chosen tags"
+  },
+  {
+    "id": "D04",
+    "area": "Databases",
+    "project": "Keep note revisions",
+    "skills": "MongoDB | data modeling",
+    "estimated_hours": "4 to 6",
+    "completion_example": "Restore an earlier note revision using sample records"
+  },
+  {
+    "id": "D05",
+    "area": "Databases",
+    "project": "Migrate a notes table",
+    "skills": "SQL | migrations",
+    "estimated_hours": "3 to 5",
+    "completion_example": "Run and reverse a migration on disposable data"
+  },
+  {
+    "id": "D06",
+    "area": "Databases",
+    "project": "Report weekly edits",
+    "skills": "SQL | aggregation",
+    "estimated_hours": "2 to 4",
+    "completion_example": "Display totals for weeks with and without edits"
+  },
+  {
+    "id": "T01",
+    "area": "Testing",
+    "project": "Test sharing links in your notes app",
+    "skills": "API testing | Node.js",
+    "estimated_hours": "3 to 5",
+    "completion_example": "Show passing tests for a valid note and for missing and unauthorized requests"
+  },
+  {
+    "id": "T02",
+    "area": "Testing",
+    "project": "Build and test a small task API",
+    "skills": "API testing | Node.js",
+    "estimated_hours": "5 to 8",
+    "completion_example": "Create a simple endpoint and show three request tests"
+  },
+  {
+    "id": "T03",
+    "area": "Testing",
+    "project": "Test an editor undo action",
+    "skills": "React | UI testing",
+    "estimated_hours": "2 to 4",
+    "completion_example": "Restore the original text after a simulated edit"
+  },
+  {
+    "id": "T04",
+    "area": "Testing",
+    "project": "Test a draft recovery flow",
+    "skills": "End-to-end testing",
+    "estimated_hours": "3 to 5",
+    "completion_example": "Recover a draft after a simulated page refresh"
+  },
+  {
+    "id": "T05",
+    "area": "Testing",
+    "project": "Test data validation",
+    "skills": "Unit testing | TypeScript",
+    "estimated_hours": "2 to 4",
+    "completion_example": "Show valid and invalid input cases"
+  },
+  {
+    "id": "T06",
+    "area": "Testing",
+    "project": "Test a paginated search endpoint",
+    "skills": "API testing | pagination",
+    "estimated_hours": "3 to 5",
+    "completion_example": "Check the first page and final page and empty results"
+  },
+  {
+    "id": "P01",
+    "area": "Deployment",
+    "project": "Containerize the notes API",
+    "skills": "Docker | Node.js",
+    "estimated_hours": "3 to 5",
+    "completion_example": "Start the API in a clean container and show a sample response"
+  },
+  {
+    "id": "P02",
+    "area": "Deployment",
+    "project": "Run tests on each pull request",
+    "skills": "CI | API testing",
+    "estimated_hours": "2 to 4",
+    "completion_example": "Show a failing and a passing sample run"
+  },
+  {
+    "id": "P03",
+    "area": "Deployment",
+    "project": "Run the app and database together",
+    "skills": "Docker Compose | networking",
+    "estimated_hours": "4 to 6",
+    "completion_example": "Start both services and save a test note"
+  },
+  {
+    "id": "P04",
+    "area": "Deployment",
+    "project": "Publish a static portfolio",
+    "skills": "Static hosting | build automation",
+    "estimated_hours": "2 to 4",
+    "completion_example": "Preview a build and check its links"
+  },
+  {
+    "id": "P05",
+    "area": "Deployment",
+    "project": "Add an application health check",
+    "skills": "Deployment | Node.js",
+    "estimated_hours": "2 to 4",
+    "completion_example": "Show a readiness response before and after a local restart"
+  },
+  {
+    "id": "P06",
+    "area": "Deployment",
+    "project": "Build a repeatable release",
+    "skills": "Docker | CI",
+    "estimated_hours": "4 to 7",
+    "completion_example": "Produce a versioned image from a test release"
+  }
+]

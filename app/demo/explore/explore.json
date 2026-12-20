@@ -1,0 +1,33 @@
+{
+  "sampleOnly": true,
+  "id": "film-club",
+  "prompt": "What’s something you’ve done?",
+  "exampleAnswer": "I made posters for movie nights at our film club.",
+  "followUp": "What did you enjoy most?",
+  "choices": [
+    {
+      "answer": "Picking colors and fonts",
+      "title": "Graphic Design Intern",
+      "why": "You liked choosing the type and colors. You could do that for event posters and ads.",
+      "potentialSample": "Your movie night poster",
+      "examplePosting": {
+        "organization": "Atlas Studio",
+        "role": "Graphic Design Intern",
+        "task": "Design posters for local events.",
+        "requestedMaterial": "One sample of your work."
+      }
+    },
+    {
+      "answer": "Writing the invitation",
+      "title": "Copywriting Intern",
+      "why": "This role involves writing short messages that invite people to events.",
+      "potentialSample": "An invitation you wrote, if you have one."
+    },
+    {
+      "answer": "Planning the event",
+      "title": "Event Planning Intern",
+      "why": "You could help coordinate venues and schedules.",
+      "potentialSample": "A schedule you prepared, if you have one."
+    }
+  ]
+}
