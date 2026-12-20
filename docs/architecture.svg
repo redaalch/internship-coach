@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 744 250" width="744" height="250" role="img" aria-labelledby="title description">
+  <title id="title">Internship Coach production architecture</title>
+  <desc id="description">In the browser, React compares requirements, stores a tab draft and reads PDFs. HTTPS requests go to Next.js route handlers on Vercel. The handlers call Firecrawl and ZenRows to import public postings, Gemini for optional suggestions, and Supabase for authentication and saved comparisons. Arrows show the direction of requests.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 7 3.5 0 7Z" fill="#3155b3"/>
+    </marker>
+  </defs>
+  <rect width="744" height="250" fill="#fff"/>
+  <g fill="none" stroke="#3155b3" stroke-width="1.8" marker-end="url(#arrow)">
+    <path d="M192 125H264"/>
+    <path d="M460 125H494V41H529"/>
+    <path d="M460 125H529"/>
+    <path d="M460 125H494V209H529"/>
+  </g>
+  <g stroke-width="1.25">
+    <rect x="1" y="30" width="191" height="190" rx="10" fill="#eff4ff" stroke="#aec1eb"/>
+    <rect x="267" y="30" width="193" height="190" rx="10" fill="#193984" stroke="#193984"/>
+    <g fill="#f6f8fb" stroke="#cbd4e2">
+      <rect x="532" y="5" width="211" height="72" rx="9"/>
+      <rect x="532" y="89" width="211" height="72" rx="9"/>
+      <rect x="532" y="173" width="211" height="72" rx="9"/>
+    </g>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="14.5" fill="#243550">
+    <g font-weight="700" letter-spacing="1.2" font-size="12.2" fill="#244dc5">
+      <text x="16" y="55">BROWSER</text>
+      <text x="282" y="55" fill="#c7d9ff">VERCEL</text>
+      <text x="229" y="115" text-anchor="middle" font-size="11.5" letter-spacing="0.4">HTTPS</text>
+    </g>
+    <g font-size="17" font-weight="700">
+      <text x="16" y="82">React client</text>
+      <text x="282" y="82" fill="#fff">Next.js server</text>
+    </g>
+    <path d="M16 97H176" stroke="#bfceeb"/>
+    <path d="M282 97H445" stroke="#637db9"/>
+    <text x="16" y="121">Compare evidence</text>
+    <text x="16" y="143">Edit a draft in this tab</text>
+    <text x="16" y="165">Read and print PDFs</text>
+    <text x="16" y="199" font-size="13" fill="#2449a5">PDF.js + Tesseract.js</text>
+    <g fill="#fff">
+      <text x="282" y="121">Validate requests</text>
+      <text x="282" y="143">Check source quotes</text>
+      <text x="282" y="165">Manage sessions</text>
+      <text x="282" y="199" font-size="13" fill="#d8e4ff">API route handlers</text>
+    </g>
+    <g font-size="15.5" font-weight="700" fill="#152847">
+      <text x="547" y="34">Firecrawl → ZenRows</text>
+      <text x="547" y="118">Google Gemini</text>
+      <text x="547" y="202">Supabase</text>
+    </g>
+    <text x="547" y="56">Import a public posting</text>
+    <text x="547" y="140">Suggest fields or moves</text>
+    <text x="547" y="224">Auth + PostgreSQL</text>
+  </g>
+</svg>

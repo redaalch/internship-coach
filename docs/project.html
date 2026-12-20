@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Internship Coach | Project description</title>
+  <style>
+    @font-face {
+      font-family: Inter;
+      font-weight: 100 900;
+      src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+    }
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    :root { --ink: #142440; --blue: #244dc5; --rule: #cbd6e7; --muted: #50627d; }
+    body { margin: 0; background: #e9eef7; font: 10.65pt/1.45 Inter, Arial, sans-serif; color: #263955; }
+    .sheet {
+      position: relative; width: 210mm; height: 296.8mm; margin: 0 auto; padding: 12.5mm 15mm;
+      background: white; break-after: page;
+    }
+    .sheet:last-child { break-after: auto; }
+    header, footer { display: flex; align-items: center; justify-content: space-between; color: var(--muted); }
+    header { border-bottom: 1px solid var(--rule); padding-bottom: 11px; font-size: 9.3pt; }
+    header span:first-child { display: flex; align-items: center; color: var(--ink); font-weight: 670; }
+    header img { width: 27px; margin: 0 8px 0 -3px; }
+    footer {
+      position: absolute; bottom: 11mm; left: 15mm; right: 15mm; border-top: 1px solid var(--rule);
+      padding-top: 11px; font-size: 9pt;
+    }
+    footer b { letter-spacing: .06em; font-variant-numeric: tabular-nums; font-weight: 670; color: var(--blue); }
+    h1, h2, h3, p, ol, figure { margin: 0; }
+    h1, h2, h3, strong { color: var(--ink); font-weight: 690; }
+    h1 { margin: 26px 0 8px; font-size: 34pt; line-height: 1.1; letter-spacing: -.049em; }
+    h2 { margin: 25px 0 8px; font-size: 15pt; letter-spacing: -.03em; line-height: 1.18; }
+    h3 { font-size: 11.5pt; line-height: 1.22; letter-spacing: -.02em; margin-bottom: 4px; }
+    strong { font-weight: 660; }
+    a { color: var(--blue); text-decoration-thickness: .7px; text-underline-offset: 3px; }
+    .intro { font-size: 13.35pt; letter-spacing: -.018em; line-height: 1.36; color: #344b6d; }
+    nav { margin: 18px 0 0; display: flex; gap: 24px; font-size: 9.55pt; font-weight: 570; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+    .divider { border-top: 1px solid var(--rule); margin-top: 22px; padding-top: 20px; }
+    .cols h2 { margin-top: 0; }
+    ol { list-style: none; padding: 0; counter-reset: step; }
+    li { counter-increment: step; position: relative; padding-left: 32px; margin-top: 11px; }
+    li::before { content: "0" counter(step); position: absolute; left: 0; top: 1px; font-weight: 680; font-size: 10pt; color: var(--blue); }
+    aside { border-left: 3px solid var(--blue); background: #f0f5ff; margin-top: 19px; padding: 14px 17px; }
+    aside h3 { color: #183d9f; margin-bottom: 5px; }
+    p + p { margin-top: 8px; }
+    .system h1 { font-size: 26pt; }
+    .system h2 { margin-top: 21px; }
+    figure { margin-top: 17px; }
+    figure img { display: block; width: 100%; }
+    figcaption { font-size: 9pt; margin-top: 7px; color: var(--muted); line-height: 1.4; }
+    .team { display: grid; grid-template-columns: 176px auto; column-gap: 10px; row-gap: 8px; }
+    .team div { border-top: 1px solid var(--rule); padding-top: 9px; }
+    .team small { display: block; font-weight: 480; font-size: 8.9pt; color: var(--muted); }
+    .team div:nth-child(odd) { font-weight: 655; color: var(--ink); }
+    @media screen { .sheet { margin-block: 25px; } }
+  </style>
+</head>
+<body>
+  <article class="sheet">
+    <header><span><img src="../src/app/icon.svg" alt="">Al Akhawayn University</span><span>Project description &nbsp; / &nbsp; Student experience</span></header>
+    <main>
+      <h1>Internship Coach</h1>
+      <p class="intro">Students preparing for a first internship can check whether a role fits their schedule and build a CV from work they can explain in an interview.</p>
+      <nav>
+        <a href="https://internship-coach.vercel.app/">internship-coach.vercel.app</a>
+        <a href="https://github.com/redaalch/internship-coach">github.com/redaalch/internship-coach</a>
+      </nav>
+      <div class="cols divider">
+        <section>
+          <h2>The problem</h2>
+          <p>One student had three months available. The placements they found lasted six or seven. Their CV also left out projects they had done in class. This was one of nine discovery interviews that shaped the app.</p>
+        </section>
+        <section>
+          <h2>Who it serves</h2>
+          <p>We designed Internship Coach for Al Akhawayn University students who have little formal work experience. It connects an employer’s requirements to specific things a student did in class, in a club or on a team.</p>
+        </section>
+      </div>
+      <h2>From a posting to a CV</h2>
+      <ol>
+        <li><strong>Check the role.</strong> Paste a posting or import a public link. Review the dates, eligibility and required skills alongside the employer’s wording. Keep preferred skills separate.</li>
+        <li><strong>Find evidence.</strong> Describe an activity, paste a CV or choose a PDF. The comparison shows which passages support each requirement. Students can correct who did the work and see which requirements still lack evidence.</li>
+        <li><strong>Decide what to do next.</strong> Edit a draft and print it or save it as a PDF. With an account, save the comparison and an employer question, then reopen two roles side by side.</li>
+      </ol>
+      <aside>
+        <h3>A fictional example from the application tests</h3>
+        <p>A teammate built the API. The student tested it and plans to deploy it. The draft keeps “I tested six endpoints and documented the failures.” Deployment stays on the list of gaps.</p>
+      </aside>
+      <h2>Software usability testing</h2>
+      <p>In separate feedback, one user asked to see gaps and a CV draft after entering the posting and their experience together. We added <strong>Prepare my CV for this internship</strong> so students can do that in one step. Guided review remains available.</p>
+      <p>We used Playwright to check editing, saving and PDF export on phone and desktop layouts. We restored keyboard focus after dialogs and fixed a missing sidebar in printed CVs. Both checks passed on rerun.</p>
+      <p>Moderated testing of the finished app is still pending. Our planned task asks three students to find one gap and identify a CV sentence they could defend in an interview within five minutes.</p>
+    </main>
+    <footer><span>Internship Coach</span><b>01 &nbsp; / &nbsp; 02</b></footer>
+  </article>
+  <article class="sheet system">
+    <header><span><img src="../src/app/icon.svg" alt="">Al Akhawayn University</span><span>Project description &nbsp; / &nbsp; Implementation</span></header>
+    <main>
+      <h1>Software architecture</h1>
+      <p>Vercel hosts one Next.js 16 app. React 19 renders the interface, TypeScript defines shared data types and Zod validates account and save requests.</p>
+      <figure>
+        <img src="architecture.svg" alt="The React client sends HTTPS requests to Next.js on Vercel. Route handlers call the posting providers, Gemini or Supabase. The browser reads CVs and compares evidence.">
+        <figcaption>Figure 1. Production requests flow from left to right. The server tries ZenRows if Firecrawl cannot read a public posting. The separate sample demo runs in the browser with fictional data.</figcaption>
+      </figure>
+      <h2>Why a layered modular monolith?</h2>
+      <p>Shared types keep the interface, comparison rules and API in sync. One build lets three people test the full workflow. The trade-off is that client and server updates ship together.</p>
+      <p>In the hosted app, PDF.js reads text and Tesseract.js recognizes English and French scans in the browser. Drafts stay in the current tab. Saving sends a snapshot of the posting, comparison evidence and decision to Supabase. PostgreSQL row-level policies restrict each student to their own records.</p>
+      <h2>AI integration</h2>
+      <p>With permission, the server sends numbered posting lines to Gemini 3.5 Flash-Lite. It checks quoted text against those lines before showing suggested dates and requirements. If Gemini is unavailable or the student opts out, a local parser opens the review.</p>
+      <p>For CV sorting, Gemini sees only IDs, categories and generic cues. Students approve section moves. The browser applies the evidence rules and builds the draft.</p>
+      <h2>Team contributions and review assignments</h2>
+      <div class="team">
+        <div>Reda Alalach<small>API and deployment review</small></div><div>Studied how students interpret broad job descriptions and present transferable skills.</div>
+        <div>Mira Negra<small>Interface and CV review</small></div><div>Compared how first-time applicants use CV templates and AI tools to describe their work.</div>
+        <div>Nour El Houda Garaoui<small>Requirements and test review</small></div><div>Investigated duration limits, eligibility and paperwork, and how students use coursework as evidence.</div>
+      </div>
+    </main>
+    <footer><span>Internship Coach</span><b>02 &nbsp; / &nbsp; 02</b></footer>
+  </article>
+</body>
+</html>
