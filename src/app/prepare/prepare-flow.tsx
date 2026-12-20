@@ -1,5 +1,6 @@
 "use client";
 
+import { inBrowser, readPdf } from "../../lib/cv/pdf-reader";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
@@ -139,10 +140,7 @@ export default function PrepareFlow() {
     if (cached) return cached;
     let text = raw;
     if (method === "pdf") {
-      const response = await fetch("/api/cv-ocr", {
-        method: "POST", headers: { "Content-Type": "application/pdf" }, body: file,
-        signal: AbortSignal.any([signal, AbortSignal.timeout(46_000)]),
-      });
+      const response = await readPdf(file!, AbortSignal.any([signal, AbortSignal.timeout(46_000)]));
       text = (await inputResponse(response, cvOcrErrors.unreadable)).text;
     }
     const confirmed = prepareExperience(method, text);
@@ -256,7 +254,7 @@ export default function PrepareFlow() {
                 <span id="prepare-file-status" className={layout.note} role="status" dir="auto">{file?.name ?? "No PDF selected"}</span>
               </div>
               <span id="prepare-pdf-limit" className={layout.note}>Up to {MAX_CV_PDF_PAGES} pages and 5 MB.</span>
-              <span id="prepare-pdf-privacy" className={layout.note}>The server reads the PDF and deletes the temporary files when reading ends.</span>
+              <span id="prepare-pdf-privacy" className={layout.note}>{inBrowser ? "Your browser reads the PDF on this device. Check the extracted text before using it." : "The server reads the PDF and deletes the temporary files when reading ends."}</span>
             </div> :
             <div className={styles.field}>
               <label htmlFor="prepare-experience-text">{inputs.experienceMethod === "manual" ? "What did you do?" : "CV text"}</label>

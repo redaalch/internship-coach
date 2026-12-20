@@ -1,5 +1,6 @@
 "use client";
 
+import { inBrowser, readPdf } from "../../lib/cv/pdf-reader";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -226,12 +227,7 @@ export default function ExperienceFlow() {
     setReading(true);
     setError(undefined);
     try {
-      const response = await fetch("/api/cv-ocr", {
-        method: "POST",
-        headers: { "Content-Type": "application/pdf" },
-        body: file,
-        signal: AbortSignal.any([controller.signal, timeout]),
-      });
+      const response = await readPdf(file!, AbortSignal.any([controller.signal, timeout]));
       const result = await response.json();
       if (request.current !== controller) return;
       if (response.ok && typeof result.text === "string" && result.text.trim()
@@ -330,7 +326,7 @@ export default function ExperienceFlow() {
             {method === "pdf" ? (
               <>
                 <div className={styles.notice} id="pdf-privacy">
-                  <p>Internship Coach reads the PDF on its server and deletes the temporary file and page images when reading ends. This tab keeps the extracted text and your edits.</p>
+                  <p>{inBrowser ? "Your browser reads the PDF on this device. Check the extracted text before using it." : "Internship Coach reads the PDF on its server and deletes the temporary file and page images when reading ends. This tab keeps the extracted text and your edits."}</p>
                 </div>
                 <div className={styles.field}>
                   <label htmlFor="cv-pdf">CV file</label>
