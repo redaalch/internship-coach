@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
   outputFileTracingIncludes: {
-    "/api/cv-ocr": ["./lib/ocr/cv_ocr.py", "./lib/ocr/ocr_primitives.py"],
+    "/api/cv-ocr": ["./workers/ocr/cv_ocr.py", "./workers/ocr/ocr_primitives.py"],
   },
 };
 

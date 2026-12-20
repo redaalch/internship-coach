@@ -1,0 +1,127 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { compareExperience, comparisonEvidence } from "../../lib/comparison";
+import { postingKey, readPostingSession, writeSession, type RoleDecision } from "../../lib/guest-session";
+import { dateFields, postingFields, samePostingSource, type PostingReview } from "../../lib/postings/posting";
+import { readWork, useConfirmedWork } from "../../hooks/use-confirmed-work";
+import ComparisonEvidence from "../../components/comparison-evidence";
+import DecisionPanel from "../../components/decision-panel";
+import SaveInternship from "../../components/save-internship";
+import styles from "../../styles/results.module.css";
+
+function Dates({ posting }: { posting: PostingReview }) {
+  return <dl className={styles.facts + " " + styles.roleFacts}>{dateFields.map(field => <div key={field}>
+    <dt>{postingFields[field]}</dt>
+    <dd dir="auto">{posting[field] || (posting.dateConflicts?.includes(field) ? "Conflicting dates" : "Not listed")}</dd>
+  </div>)}</dl>;
+}
+
+export default function ComparisonFlow() {
+  const loaded = useConfirmedWork();
+  const [refreshed, setRefreshed] = useState<typeof loaded>(null);
+  const [refreshError, setRefreshError] = useState(false);
+  const [decisionOpen, setDecisionOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [changes, setChanges] = useState<RoleDecision>();
+  const saveControl = useRef<{ save: () => void }>(null);
+  const title = useRef<HTMLHeadingElement>(null);
+  const work = refreshed ?? loaded;
+  const draft = work?.posting;
+  const posting = draft?.confirmed;
+  const experience = work?.experience;
+  const pendingPosting = Boolean(posting && JSON.stringify(draft.review) !== JSON.stringify(posting));
+  const rows = useMemo(() => posting && experience?.confirmed.length
+    ? compareExperience(posting.requirements, comparisonEvidence(experience.confirmed)) : [], [experience, posting]);
+  const role = posting?.role || "Confirmed posting";
+  const roleLine = [role, posting?.employer].filter(Boolean).join(" · ");
+  const decision = changes ?? draft?.decision;
+  const showSave = useCallback((active: boolean) => {
+    setSaving(active);
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    if (!saving) title.current?.focus({ preventScroll: true });
+  }, [decisionOpen, saving]);
+
+  function refresh() {
+    const latest = readWork();
+    if (!latest.posting?.confirmed || !latest.experience.confirmed.length || latest.experience.hasChanges
+      || JSON.stringify(latest.posting.review) !== JSON.stringify(latest.posting.confirmed)) {
+      setRefreshError(true);
+      return;
+    }
+    setRefreshed(latest);
+    setRefreshError(false);
+  }
+
+  function saveDecision(next: RoleDecision) {
+    const current = readPostingSession();
+    if (!draft || !current.draft?.confirmed || !samePostingSource(current.draft.source, draft.source)) {
+      throw new Error("The posting changed. Reopen the comparison to record a decision for the current role.");
+    }
+    writeSession(postingKey, { ...current, draft: { ...current.draft, decision: next } });
+    setChanges(next);
+    saveControl.current?.save();
+    return "Your decision is kept in this tab.";
+  }
+
+  const ready = Boolean(posting && experience?.confirmed.length);
+  return <div className={styles.workspace}>
+    {!saving && (decisionOpen && posting ? <>
+      <button className="back-link" type="button" onClick={() => { setDecisionOpen(false); window.scrollTo(0, 0); }}>
+        <span className="arrow" aria-hidden="true" />Back to comparison
+      </button>
+      <header className={styles.header}><h1 ref={title} tabIndex={-1}>What will you do next?</h1><p dir="auto">{roleLine}</p></header>
+      <div className={styles.layout}>
+        <DecisionPanel focused decision={decision} buttonText="Save decision" onSave={saveDecision} />
+        <aside className={styles.aside}><h2>Keep the dates in view</h2><Dates posting={posting} />
+          <p>Recording a decision keeps it with this role. You can change it later.</p>
+        </aside>
+      </div>
+    </> : <>
+      <Link className="back-link" href="/experience?from=posting&step=confirmed"><span className="arrow" aria-hidden="true" />Back to experience</Link>
+      <header className={styles.header}><h1 ref={title} tabIndex={-1}>Compare requirements</h1>
+        <p>Read each employer requirement beside the example from your experience.</p></header>
+      {!work ? <p role="status">Opening comparison…</p>
+        : !posting || !ready ? <section className={styles.empty}>
+          <h2>{!posting ? "Confirm an internship posting" : "Confirm your experience"}</h2>
+          <p>{!posting ? "Add the employer’s wording to start a comparison." : "Add a CV or describe an activity so you can compare your work with this posting."}</p>
+          <Link className={styles.primary} href={!posting ? "/posting?step=review" : "/experience?from=posting&step=review"}>{!posting ? "Open posting" : "Open experience"}</Link>
+        </section> : <div className={styles.layout}>
+          <div className={styles.column}>
+            {(pendingPosting || experience?.hasChanges || refreshError) && <div className={styles.refresh}>
+              <p className={refreshError ? styles.refreshError : styles.notice} role={refreshError ? "alert" : "status"}>
+                <strong>{refreshError ? "The comparison couldn’t refresh." : "Your wording has changed."}</strong>
+                Your latest edits are kept. The rows below use the previously confirmed wording.
+              </p>
+              <div className={styles.actions}>
+                <button className={styles.primary} type="button" onClick={refresh}>Refresh comparison</button>
+                <Link className={styles.text} href={pendingPosting ? "/posting?step=review" : "/experience?from=posting&step=review"}>Review edits</Link>
+              </div>
+            </div>}
+            <section className={styles.panel} aria-labelledby="evidence-title"><h2 id="evidence-title">Requirement and evidence</h2>
+              <ComparisonEvidence rows={rows} />
+              {!rows.length && <p className={styles.blank}>Your confirmed posting has no requirements. <Link href="/posting?step=review">Review the employer’s wording</Link></p>}
+            </section>
+            <div className={styles.actions}>
+              <button type="button" className={styles.primary} onClick={() => { setDecisionOpen(true); window.scrollTo(0, 0); }}>Continue to decision</button>
+              <Link className={styles.text} href="/experience?from=posting&step=review">Correct your experience</Link>
+            </div>
+            {decision?.question && <p className={styles.questionSummary} dir="auto">{decision.question}</p>}
+          </div>
+          <aside className={styles.aside}><h2 dir="auto">{role}</h2>
+            {posting.employer && <p dir="auto">{posting.employer}</p>}
+            <Dates posting={posting} />
+            <Link href="/posting?step=review">Review posting</Link>
+            <p className={styles.note}>This comparison uses wording confirmed in this tab.</p>
+          </aside>
+        </div>}
+    </>)}
+    {ready && draft && <SaveInternship key={draft.source.text + (draft.source.url ?? "")} source={draft.source} evidence={rows}
+      command={saveControl} focused={{ role: roleLine, fromDecision: decisionOpen, onFocus: showSave }}
+      visible={!decisionOpen} />}
+  </div>;
+}

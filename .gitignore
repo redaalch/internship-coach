@@ -32,7 +32,4 @@ Internship-Coach-*/
 Internship-Coach-Codex-Prompts.md
 Internship_Coach_Impeccable_All_9_Pages/
 STACK.md
-benchmarks/*
-!benchmarks/ocr/
-benchmarks/ocr/*
-!benchmarks/ocr/cases/
+benchmarks/
